@@ -5,9 +5,11 @@ One [egg-9](https://github.com/frandberg/egg-9) project whose scenes are the eng
 - **`level`**, a small platformer: tilemaps, prefabs, animators, lights at dusk, text and 2D physics.
 - **`courtyard`**, a 3D scene to walk around in first person: glTF models, a shadowed sun, point
   lights, bloom and 3D physics.
+- **`cove`**, a coast of scanned rocks and a cliff, about 4.8 million triangles, walked the same way:
+  levels of detail and clusters on a real scene.
 
 The game runs a 2D scene as the platformer and a 3D scene as the walk, so the editor plays whichever
-scene is open. It starts on the level; Tab switches between the two.
+scene is open. It starts on the level; Tab goes to the next scene.
 
 ## Running
 
@@ -30,9 +32,14 @@ The editor and `egg9` build the project against the egg-9 they were built from.
   wheel to zoom, F1 for the physics view, Escape to quit.
 - **Courtyard:** right mouse button to look, W/A/S/D to walk, Space to jump, F1 for the physics view,
   Escape to quit.
-- **Either:** Tab to go to the other.
+- **Cove:** as the courtyard.
+- **Any:** Tab to go to the next.
 
 ## Licenses
 
-The font is Inter, under the SIL Open Font License (`assets/fonts/OFL.txt`). Everything else was made
-for these examples.
+The font is Inter, under the SIL Open Font License (`assets/fonts/OFL.txt`). The cove's scans in
+`assets/models/` are from [Poly Haven](https://polyhaven.com), CC0, by Rob Tuytel and Rico Cilliers:
+[Coast Line 01](https://polyhaven.com/a/coast_line_01), [Coast Line 02](https://polyhaven.com/a/coast_line_02),
+[Coast Rocks 01](https://polyhaven.com/a/coast_rocks_01), [Coast Rocks 02](https://polyhaven.com/a/coast_rocks_02)
+and [Coastal Cliff 04](https://polyhaven.com/a/coastal_cliff_04). Everything else was made for these
+examples.

@@ -1,4 +1,5 @@
-//! The courtyard: a 3D scene to walk around — what the game runs on any 3D scene (`Game.zig`).
+//! The walk: a 3D scene walked around in first person — what the game runs on any 3D scene
+//! (`Game.zig`): the courtyard and the cove.
 //!
 //! It loads the scene into a live 3D world (`engine.World3D.load`) — every mesh, light and
 //! body, the scene's camera, environment and clear color — drawn by a renderer of its own, and walks
@@ -11,14 +12,18 @@
 const std = @import("std");
 const engine = @import("egg-9");
 const application = @import("application");
-/// Every asset and tagged entity of the registry, by name: `asset_names.courtyard` is the scene.
+/// Every asset and tagged entity of the registry, by name.
 const asset_names = @import("asset_names");
+
+/// The player of each scene with one: the tagged entity walked, found by the uuid the build generates
+/// from its scene.
+const players = [_]engine.asset.EntityUuid{ asset_names.courtyard_entities.player, asset_names.cove_entities.player };
 
 const math = engine.math;
 const Context = application.Context(@import("Game.zig").declaration);
 const World3D = engine.World3D;
 
-const Courtyard = @This();
+const Walk = @This();
 
 /// How the player moves. Game code, not engine: how a walk feels is the game's call.
 const walk_speed: f32 = 4.5;
@@ -62,14 +67,16 @@ pub const UpdateError = World3D.SlideError || World3D.UpdateError;
 pub const RenderError = std.mem.Allocator.Error || World3D.RenderError;
 
 /// `scene` loaded, and its player found: the tagged `player` with a body.
-pub fn init(self: *Courtyard, ctx: Context, scene: engine.asset.SceneHandle) InitError!void {
+pub fn init(self: *Walk, ctx: Context, scene: engine.asset.SceneHandle) InitError!void {
     self.* = .{ .ctx = ctx, .renderer = undefined, .world = undefined, .player = null };
     // Made in place: the world keeps a pointer to the renderer.
     self.renderer = try .init(ctx.allocator, ctx.gpu(), .{});
     errdefer self.renderer.deinit();
     self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, scene);
     // The player is the tagged entity, moved by its body: without one it is scenery.
-    if (self.world.findByUuid(asset_names.courtyard_entities.player)) |id| {
+    if (for (players) |uuid| {
+        if (self.world.findByUuid(uuid)) |id| break id;
+    } else null) |id| {
         const entity = self.world.get(id).?;
         if (entity.instance.body != null) {
             const looking = entity.transform.forward();
@@ -78,13 +85,13 @@ pub fn init(self: *Courtyard, ctx: Context, scene: engine.asset.SceneHandle) Ini
     }
 }
 
-pub fn deinit(self: *Courtyard) void {
+pub fn deinit(self: *Walk) void {
     // The world first: it takes its drawables out of the renderer.
     self.world.deinit();
     self.renderer.deinit();
 }
 
-pub fn update(self: *Courtyard, input: engine.Input, time_step: std.Io.Duration) UpdateError!void {
+pub fn update(self: *Walk, input: engine.Input, time_step: std.Io.Duration) UpdateError!void {
     if (input.wasKeyPressed(.f1)) self.show_physics = !self.show_physics;
     const dt = engine.utils.time.seconds(time_step);
     // The world's step begins the game's, so a frame drawn between steps draws the walk and the camera
@@ -99,7 +106,7 @@ pub fn update(self: *Courtyard, input: engine.Input, time_step: std.Io.Duration)
 
 /// The player turned by the cursor while the right button is held, and slid along the ground where it
 /// faces, falling by the scene's gravity and jumping from a floor.
-fn walk(self: *Courtyard, player: *Player, input: engine.Input, dt: f32) UpdateError!void {
+fn walk(self: *Walk, player: *Player, input: engine.Input, dt: f32) UpdateError!void {
     if (input.isMouseButtonDown(.right)) {
         const delta = input.cursorDelta();
         player.yaw += delta.x * look_speed;
@@ -135,7 +142,7 @@ fn facing(player: Player) math.Quat {
     return math.Quat.fromAxisAngle(.{ .x = 0, .y = 1, .z = 0 }, player.yaw).mul(.fromAxisAngle(.{ .x = 1, .y = 0, .z = 0 }, -player.pitch));
 }
 
-pub fn render(self: *Courtyard, frame: engine.rendering.Frame, step_fraction: f32) RenderError!void {
+pub fn render(self: *Walk, frame: engine.rendering.Frame, step_fraction: f32) RenderError!void {
     // Drawn for this frame alone, before the world draws it.
     if (self.show_physics) try self.world.drawDebug(.{}, 2);
     try self.world.render(frame, self.ctx.canvas(.main), step_fraction);

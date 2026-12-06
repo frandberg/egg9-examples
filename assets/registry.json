@@ -135,7 +135,10 @@
     "uuid": "b965d5d7-c071-4d76-bec3-307923bfe592",
     "source_path": "meshes/ground.gltf",
     "metadata": {
-      "mesh": {}
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
     }
   },
   {
@@ -143,7 +146,10 @@
     "uuid": "7982cc5b-29d0-496c-ad42-b11d733554a6",
     "source_path": "meshes/crate.gltf",
     "metadata": {
-      "mesh": {}
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
     }
   },
   {
@@ -151,7 +157,10 @@
     "uuid": "e0a624a6-8a44-44db-bed8-66a944d50360",
     "source_path": "meshes/pillar.gltf",
     "metadata": {
-      "mesh": {}
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
     }
   },
   {
@@ -159,7 +168,10 @@
     "uuid": "1d1f1d67-1eac-4f34-ba43-f446f75aea6a",
     "source_path": "meshes/orb.gltf",
     "metadata": {
-      "mesh": {}
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
     }
   },
   {
@@ -176,6 +188,120 @@
     "source_path": "meshes/ground.gltf",
     "metadata": {
       "collision_mesh": {}
+    }
+  },
+  {
+    "name": "coast_line_01",
+    "uuid": "b43a99d2-b936-4748-8daa-d08953576285",
+    "source_path": "models/coast_line_01/coast_line_01_2k.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "coast_line_01_shape",
+    "uuid": "7c5ff897-dcfb-409d-93eb-ec9086abae6e",
+    "source_path": "models/coast_line_01/coast_line_01_2k.gltf",
+    "metadata": {
+      "collision_mesh": {}
+    }
+  },
+  {
+    "name": "coast_line_02",
+    "uuid": "733978da-9a60-445f-99fc-f0d5dc116a2c",
+    "source_path": "models/coast_line_02/coast_line_02_2k.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "coast_line_02_shape",
+    "uuid": "0d5b30ec-9bb8-4356-9897-2826b28f997a",
+    "source_path": "models/coast_line_02/coast_line_02_2k.gltf",
+    "metadata": {
+      "collision_mesh": {}
+    }
+  },
+  {
+    "name": "coast_rocks_01",
+    "uuid": "07a0ee92-29d0-422d-8f73-47d81020cc0b",
+    "source_path": "models/coast_rocks_01/coast_rocks_01_2k.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "coast_rocks_01_shape",
+    "uuid": "b94117b1-822c-4dcc-9d91-a93ea91dd115",
+    "source_path": "models/coast_rocks_01/coast_rocks_01_2k.gltf",
+    "metadata": {
+      "collision_mesh": {}
+    }
+  },
+  {
+    "name": "coast_rocks_02",
+    "uuid": "2a833f7a-171c-4747-9ae2-c4a7f75e02bc",
+    "source_path": "models/coast_rocks_02/coast_rocks_02_2k.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "coast_rocks_02_shape",
+    "uuid": "7e85d51e-8136-4912-b3ba-cf3f10878933",
+    "source_path": "models/coast_rocks_02/coast_rocks_02_2k.gltf",
+    "metadata": {
+      "collision_mesh": {}
+    }
+  },
+  {
+    "name": "coastal_cliff_04",
+    "uuid": "268b0f4f-0997-4412-b04e-c315b19e7f44",
+    "source_path": "models/coastal_cliff_04/coastal_cliff_04_2k.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "coastal_cliff_04_shape",
+    "uuid": "fd53bab9-cf37-49b2-9f74-d38327010b1c",
+    "source_path": "models/coastal_cliff_04/coastal_cliff_04_2k.gltf",
+    "metadata": {
+      "collision_mesh": {}
+    }
+  },
+  {
+    "name": "sea",
+    "uuid": "185b0178-9a50-4f77-90d4-7a478dd7e432",
+    "source_path": "meshes/sea.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "cove",
+    "uuid": "b5f10a2a-6524-446a-8a40-8718d769b099",
+    "source_path": "scenes/cove.json",
+    "metadata": {
+      "scene": {}
     }
   }
 ]

@@ -1,0 +1,275 @@
+{
+  "format": "egg9.scene3d",
+  "version": 2,
+  "settings": {
+    "environment": {
+      "ambient": {
+        "r": 0.32,
+        "g": 0.38,
+        "b": 0.48,
+        "a": 1
+      },
+      "exposure": 1,
+      "tonemap": "aces",
+      "bloom": {
+        "threshold": 1,
+        "intensity": 0.15
+      }
+    },
+    "clear_color": {
+      "r": 0.52,
+      "g": 0.68,
+      "b": 0.86,
+      "a": 1
+    },
+    "camera": "42737487-6095-4d79-b741-e2d69da7d4f2"
+  },
+  "entities": [
+    {
+      "uuid": "2f5ca579-b4dd-476f-aa63-b43cfc4eaef0",
+      "components": {
+        "tag": "coast_line_01",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -8
+          }
+        },
+        "mesh": {
+          "mesh": "b43a99d2-b936-4748-8daa-d08953576285"
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "mesh": {
+                "mesh": "7c5ff897-dcfb-409d-93eb-ec9086abae6e"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "42737487-6095-4d79-b741-e2d69da7d4f2",
+      "components": {
+        "tag": "eye",
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 2.832,
+            "z": -14.0
+          },
+          "rotation": {
+            "x": -0.024997395914712332,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.9996875162757026
+          }
+        },
+        "camera": {
+          "projection": {
+            "perspective": {
+              "fov_y": 1.0,
+              "near": 0.1,
+              "far": 2500
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "43f8e729-f2eb-41e3-8519-ee425afcade5",
+      "components": {
+        "tag": "coastal_cliff_04",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 15
+          }
+        },
+        "mesh": {
+          "mesh": "268b0f4f-0997-4412-b04e-c315b19e7f44"
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "mesh": {
+                "mesh": "fd53bab9-cf37-49b2-9f74-d38327010b1c"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "6441172b-b8cb-493c-bdd5-804081c237c0",
+      "components": {
+        "tag": "coast_rocks_01",
+        "transform": {
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": -7
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0.12467473338522769,
+            "z": 0,
+            "w": 0.992197667229329
+          }
+        },
+        "mesh": {
+          "mesh": "07a0ee92-29d0-422d-8f73-47d81020cc0b"
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "mesh": {
+                "mesh": "b94117b1-822c-4dcc-9d91-a93ea91dd115"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "6bbd8402-5ddb-4b79-9584-0c017ee8d0d7",
+      "components": {
+        "tag": "coast_line_02",
+        "transform": {
+          "position": {
+            "x": -41,
+            "y": 0,
+            "z": -6
+          }
+        },
+        "mesh": {
+          "mesh": "733978da-9a60-445f-99fc-f0d5dc116a2c"
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "mesh": {
+                "mesh": "0d5b30ec-9bb8-4356-9897-2826b28f997a"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "6e0fb177-38f9-4326-a1db-754964de4450",
+      "components": {
+        "tag": "sea",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": -0.7,
+            "z": -10
+          },
+          "scale": {
+            "x": 3000,
+            "y": 1,
+            "z": 3000
+          }
+        },
+        "mesh": {
+          "mesh": "185b0178-9a50-4f77-90d4-7a478dd7e432",
+          "cast_shadows": false
+        }
+      }
+    },
+    {
+      "uuid": "6f1a5a85-906e-4325-8939-5917dee48416",
+      "components": {
+        "tag": "coast_rocks_02",
+        "transform": {
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": -37
+          }
+        },
+        "mesh": {
+          "mesh": "2a833f7a-171c-4747-9ae2-c4a7f75e02bc"
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "mesh": {
+                "mesh": "7e85d51e-8136-4912-b3ba-cf3f10878933"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "7a9ce1c6-786d-49f7-913b-6f13309a4d46",
+      "components": {
+        "tag": "sun",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 30,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0.43409288347405184,
+            "y": 0.4027244822399942,
+            "z": -0.22601287402018608,
+            "w": 0.7734950165960007
+          }
+        },
+        "light": {
+          "color": {
+            "r": 1,
+            "g": 0.93,
+            "b": 0.82,
+            "a": 1
+          },
+          "intensity": 3.2,
+          "kind": {
+            "directional": {
+              "shadow": {
+                "distance": 60
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "e224fd39-892a-4aa6-89bb-2689362dc62e",
+      "components": {
+        "tag": "player",
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 1.282,
+            "z": -14.0
+          }
+        },
+        "body": {
+          "collider": {
+            "shape": {
+              "capsule": {
+                "radius": 0.3,
+                "half_height": 0.6
+              }
+            },
+            "offset": {
+              "x": 0,
+              "y": 0.9,
+              "z": 0
+            }
+          },
+          "kind": "kinematic",
+          "fixed_rotation": true
+        }
+      }
+    }
+  ]
+}

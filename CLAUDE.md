@@ -1,7 +1,8 @@
 # egg9-examples
 
 egg-9's examples: one project, a game made with egg-9 the way any game is, whose scenes are the
-examples — `level`, a small platformer, and `courtyard`, a 3D scene to walk around. It is the app the
+examples — `level`, a small platformer, `courtyard`, a 3D scene to walk around, and `cove`, a coast of
+Poly Haven's scanned rocks and a cliff, millions of triangles drawn by their clusters. It is the app the
 engine and the editor are worked on through: egg-9's `CLAUDE.md` holds the test tiers and the
 smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its game implements.
 
@@ -41,13 +42,13 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     scene. It never creates a window and never quits: Escape returns `.quit` from `onUpdate`, and its
     host decides what that means.
   - **Which game runs is the scene's kind** (`engine.scene.loadFormat`): a 2D scene is the platformer
-    (`Platformer.zig`), a 3D scene the walk (`Courtyard.zig`), each made in place in `Game.running`
+    (`Platformer.zig`), a 3D scene the walk (`Walk.zig`), each made in place in `Game.running`
     and handed every callback. Each is a game of its own — its renderer, its world, its meaning —
     and neither knows the other.
-  - **Tab goes to the other example** — the courtyard from the level, the level from the courtyard or
-    any other scene: the game running stopped and the next started on its scene, a plain run's one
-    way to reach the courtyard. A game that fails to start leaves none running, its error the
-    update's; Tab tries again.
+  - **Tab goes to the next example** — the level, the courtyard, the cove, then the level again, and
+    the level from any other scene: the game running stopped and the next started on its scene, a
+    plain run's one way to reach the 3D scenes. A game that fails to start leaves none running, its
+    error the update's; Tab tries again.
     Game data — the running scene, its camera and physics, the renderer — is the game's. The asset
     *manager* is not: the game names assets by uuid and reaches them through `ctx.assets`.
   - **The program is `src/root.zig`: the game, its platform, its window and where it starts** — a
@@ -292,7 +293,7 @@ page, so the whole level is one bound texture and one draw.
 A small 3D scene to walk around: what the 3D renderer, 3D physics, `World3D` and the mesh pipeline are
 exercised on, as the level is for 2D.
 
-- **The walk is engine calls plus how a walk feels**: `src/game/Courtyard.zig` loads the scene into an
+- **The walk is engine calls plus how a walk feels**: `src/game/Walk.zig` loads the scene into an
   `engine.World3D` drawn by a `Renderer3D` of its own and walks the tagged `player` in first person — the
   right mouse button held to look, W, A, S, D along the ground where it faces, Space to jump, falling by
   the scene's gravity, the camera at its eyes, Escape to quit. Its body is a kinematic capsule slid
@@ -300,7 +301,8 @@ exercised on, as the level is for 2D.
   pushing a crate it walks into by handing it its speed, each step after the world's update so a frame
   between steps draws the walk and the camera from where they were; F1 draws the physics (`World3D.drawDebug`) —
   its own capsule round the eyes among it. Speeds, the jump and the eye height are the game's, as a
-  platformer's feel is. A scene with no player, one the editor plays, is flown with
+  platformer's feel is. Its player is the courtyard's or the cove's, by the uuid the build generates
+  from each (`players`); a scene with neither, one the editor plays, is flown with
   `engine.camera.Fly3D`.
 - **Its scene is a 3D scene file** (`assets/scenes/courtyard.json`, `"format":"egg9.scene3d"`): the
   pillars, crates and orbs — each orb a point light — a sun casting the one shadow, the starting
@@ -311,3 +313,29 @@ exercised on, as the level is for 2D.
   entity's position. **The editor edits it** (`zig build editor -- ../egg9-examples`, the courtyard opened) in its 3D view
   (egg-9's `editor/CLAUDE.md`, the 3D view): flown through, picked, moved by the gizmo, meshes dragged in from
   the Assets panel, its colliders outlined, and played.
+
+## The cove
+
+A coast to walk along, made of scans: what levels of detail and clusters are seen on, at the size and
+detail a real scene has, as the courtyard is for the 3D renderer's features.
+
+- **Five scans from Poly Haven, CC0** (`assets/models/`, by Rob Tuytel and Rico Cilliers), each as
+  Poly Haven ships it — a `.gltf`, its `.bin` and its 2K `textures/` beside it, its color, normal and
+  ARM (occlusion, roughness, metalness) images JPEGs — so a newer download drops in under the same
+  names. Each is registered twice, as the mesh drawn and as a collision mesh (`<name>_shape`), so what
+  is walked on is what is drawn:
+  - `coast_line_01` and `coast_line_02`, ground — a stony beach 54 × 43 m and a strip 46 × 23 m;
+  - `coast_rocks_01` and `coast_rocks_02`, rock shelves 60 and 50 m across;
+  - `coastal_cliff_04`, a cliff 87 m long and 10 m high, 1.5 million triangles.
+  Together about 4.8 million triangles, each mesh cut into clusters at bake and drawn by them, 177 MB
+  of sources and about 2 GB of what the build bakes from them.
+- **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
+  overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
+  behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
+  south. **`sea`** (`assets/meshes/sea.gltf`, two triangles, made here) is a plane 6 km across at
+  −0.7 m, under every scan's outer edge, so the coast ends in water rather than the clear color;
+  dark, smooth and not a light's caster. The camera's far plane, 2.5 km, reaches past where it ends.
+- **Its scene is `assets/scenes/cove.json`**: the scans, the sea, the courtyard's sun casting a shadow
+  60 m out, a daylight ambient and sky, the player standing on the beach facing the cliff, and the
+  starting camera at its eyes. **It loads in seconds when built optimized and in about twenty-five in
+  a debug build**, which decodes fifteen 2K JPEGs and makes their mips on the CPU unoptimized.
