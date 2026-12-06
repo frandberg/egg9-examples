@@ -1,5 +1,5 @@
 //! The walk: a 3D scene walked around in first person — what the game runs on any 3D scene
-//! (`Game.zig`): the courtyard and the cove.
+//! (`Game.zig`): the courtyard walked, the cove flown.
 //!
 //! It loads the scene into a live 3D world (`engine.World3D.load`) — every mesh, light and
 //! body, the scene's camera, environment and clear color — drawn by a renderer of its own, and walks
@@ -17,7 +17,7 @@ const asset_names = @import("asset_names");
 
 /// The player of each scene with one: the tagged entity walked, found by the uuid the build generates
 /// from its scene.
-const players = [_]engine.asset.EntityUuid{ asset_names.courtyard_entities.player, asset_names.cove_entities.player };
+const players = [_]engine.asset.EntityUuid{asset_names.courtyard_entities.player};
 
 const math = engine.math;
 const Context = application.Context(@import("Game.zig").declaration);
@@ -55,8 +55,8 @@ renderer: engine.renderer3d.Renderer3D,
 /// The scene, live: its entities, their drawables in `renderer` and their bodies.
 world: World3D,
 player: ?Player,
-/// How the camera flies when there is no player to walk.
-fly: engine.camera.Fly3D = .{},
+/// How the camera flies when there is no player to walk: fast enough to cross a coast.
+fly: engine.camera.Fly3D = .{ .move_speed = 12 },
 /// Whether the physics is drawn: every collider, what touches, and each touch's normal.
 show_physics: bool = false,
 

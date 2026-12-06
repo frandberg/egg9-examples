@@ -301,9 +301,9 @@ exercised on, as the level is for 2D.
   pushing a crate it walks into by handing it its speed, each step after the world's update so a frame
   between steps draws the walk and the camera from where they were; F1 draws the physics (`World3D.drawDebug`) —
   its own capsule round the eyes among it. Speeds, the jump and the eye height are the game's, as a
-  platformer's feel is. Its player is the courtyard's or the cove's, by the uuid the build generates
-  from each (`players`); a scene with neither, one the editor plays, is flown with
-  `engine.camera.Fly3D`.
+  platformer's feel is. Its player is the courtyard's, by the uuid the build generates from it
+  (`players`); a scene with none — the cove, or one the editor plays — is flown with
+  `engine.camera.Fly3D`, at 12 m/s.
 - **Its scene is a 3D scene file** (`assets/scenes/courtyard.json`, `"format":"egg9.scene3d"`): the
   pillars, crates and orbs — each orb a point light — a sun casting the one shadow, the starting
   camera, and an environment of an evening ambient, ACES and some bloom. The ground's body is the
@@ -316,19 +316,23 @@ exercised on, as the level is for 2D.
 
 ## The cove
 
-A coast to walk along, made of scans: what levels of detail and clusters are seen on, at the size and
-detail a real scene has, as the courtyard is for the 3D renderer's features.
+A coast to fly over, made of scans: what levels of detail and clusters are seen on, at the size and
+detail a real scene has, as the courtyard is for the 3D renderer's features. **Drawn, not collided**:
+it has no bodies and no player, so the walk flies it from the starting camera — physics is the
+courtyard's to show, and a scan's millions of triangles as a level's collision mesh are not what this
+scene is for.
 
 - **Five scans from Poly Haven, CC0** (`assets/models/`, by Rob Tuytel and Rico Cilliers), each as
   Poly Haven ships it — a `.gltf`, its `.bin` and its 2K `textures/` beside it, its color, normal and
   ARM (occlusion, roughness, metalness) images JPEGs — so a newer download drops in under the same
-  names. Each is registered twice, as the mesh drawn and as a collision mesh (`<name>_shape`), so what
-  is walked on is what is drawn:
+  names. Each is a mesh:
   - `coast_line_01` and `coast_line_02`, ground — a stony beach 54 × 43 m and a strip 46 × 23 m;
   - `coast_rocks_01` and `coast_rocks_02`, rock shelves 60 and 50 m across;
   - `coastal_cliff_04`, a cliff 87 m long and 10 m high, 1.5 million triangles.
   Together about 4.8 million triangles, each mesh cut into clusters at bake and drawn by them, 177 MB
-  of sources and about 2 GB of what the build bakes from them.
+  of sources. **At 2K a scan is soft up close**: one texture over 45 to 87 m is 2.5 to 4 cm a texel,
+  several pixels each at a walker's height — the texture's, not the level of detail's, which draws the
+  full surface there.
 - **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
   overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
   behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
@@ -336,6 +340,6 @@ detail a real scene has, as the courtyard is for the 3D renderer's features.
   −0.7 m, under every scan's outer edge, so the coast ends in water rather than the clear color;
   dark, smooth and not a light's caster. The camera's far plane, 2.5 km, reaches past where it ends.
 - **Its scene is `assets/scenes/cove.json`**: the scans, the sea, the courtyard's sun casting a shadow
-  60 m out, a daylight ambient and sky, the player standing on the beach facing the cliff, and the
-  starting camera at its eyes. **It loads in seconds when built optimized and in about twenty-five in
+  60 m out, a daylight ambient and sky, and the starting camera at a walker's eye height on the beach,
+  facing the cliff. **It loads in seconds when built optimized and in about twenty-five in
   a debug build**, which decodes fifteen 2K JPEGs and makes their mips on the CPU unoptimized.

@@ -202,14 +202,6 @@
     }
   },
   {
-    "name": "coast_line_01_shape",
-    "uuid": "7c5ff897-dcfb-409d-93eb-ec9086abae6e",
-    "source_path": "models/coast_line_01/coast_line_01_2k.gltf",
-    "metadata": {
-      "collision_mesh": {}
-    }
-  },
-  {
     "name": "coast_line_02",
     "uuid": "733978da-9a60-445f-99fc-f0d5dc116a2c",
     "source_path": "models/coast_line_02/coast_line_02_2k.gltf",
@@ -218,14 +210,6 @@
         "max_simplified_levels": 4,
         "clusters": true
       }
-    }
-  },
-  {
-    "name": "coast_line_02_shape",
-    "uuid": "0d5b30ec-9bb8-4356-9897-2826b28f997a",
-    "source_path": "models/coast_line_02/coast_line_02_2k.gltf",
-    "metadata": {
-      "collision_mesh": {}
     }
   },
   {
@@ -240,14 +224,6 @@
     }
   },
   {
-    "name": "coast_rocks_01_shape",
-    "uuid": "b94117b1-822c-4dcc-9d91-a93ea91dd115",
-    "source_path": "models/coast_rocks_01/coast_rocks_01_2k.gltf",
-    "metadata": {
-      "collision_mesh": {}
-    }
-  },
-  {
     "name": "coast_rocks_02",
     "uuid": "2a833f7a-171c-4747-9ae2-c4a7f75e02bc",
     "source_path": "models/coast_rocks_02/coast_rocks_02_2k.gltf",
@@ -259,14 +235,6 @@
     }
   },
   {
-    "name": "coast_rocks_02_shape",
-    "uuid": "7e85d51e-8136-4912-b3ba-cf3f10878933",
-    "source_path": "models/coast_rocks_02/coast_rocks_02_2k.gltf",
-    "metadata": {
-      "collision_mesh": {}
-    }
-  },
-  {
     "name": "coastal_cliff_04",
     "uuid": "268b0f4f-0997-4412-b04e-c315b19e7f44",
     "source_path": "models/coastal_cliff_04/coastal_cliff_04_2k.gltf",
@@ -275,14 +243,6 @@
         "max_simplified_levels": 4,
         "clusters": true
       }
-    }
-  },
-  {
-    "name": "coastal_cliff_04_shape",
-    "uuid": "fd53bab9-cf37-49b2-9f74-d38327010b1c",
-    "source_path": "models/coastal_cliff_04/coastal_cliff_04_2k.gltf",
-    "metadata": {
-      "collision_mesh": {}
     }
   },
   {

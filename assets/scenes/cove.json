@@ -38,15 +38,6 @@
         },
         "mesh": {
           "mesh": "b43a99d2-b936-4748-8daa-d08953576285"
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "mesh": {
-                "mesh": "7c5ff897-dcfb-409d-93eb-ec9086abae6e"
-              }
-            }
-          }
         }
       }
     },
@@ -91,15 +82,6 @@
         },
         "mesh": {
           "mesh": "268b0f4f-0997-4412-b04e-c315b19e7f44"
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "mesh": {
-                "mesh": "fd53bab9-cf37-49b2-9f74-d38327010b1c"
-              }
-            }
-          }
         }
       }
     },
@@ -122,15 +104,6 @@
         },
         "mesh": {
           "mesh": "07a0ee92-29d0-422d-8f73-47d81020cc0b"
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "mesh": {
-                "mesh": "b94117b1-822c-4dcc-9d91-a93ea91dd115"
-              }
-            }
-          }
         }
       }
     },
@@ -147,15 +120,6 @@
         },
         "mesh": {
           "mesh": "733978da-9a60-445f-99fc-f0d5dc116a2c"
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "mesh": {
-                "mesh": "0d5b30ec-9bb8-4356-9897-2826b28f997a"
-              }
-            }
-          }
         }
       }
     },
@@ -194,15 +158,6 @@
         },
         "mesh": {
           "mesh": "2a833f7a-171c-4747-9ae2-c4a7f75e02bc"
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "mesh": {
-                "mesh": "7e85d51e-8136-4912-b3ba-cf3f10878933"
-              }
-            }
-          }
         }
       }
     },
@@ -238,36 +193,6 @@
               }
             }
           }
-        }
-      }
-    },
-    {
-      "uuid": "e224fd39-892a-4aa6-89bb-2689362dc62e",
-      "components": {
-        "tag": "player",
-        "transform": {
-          "position": {
-            "x": 0.0,
-            "y": 1.282,
-            "z": -14.0
-          }
-        },
-        "body": {
-          "collider": {
-            "shape": {
-              "capsule": {
-                "radius": 0.3,
-                "half_height": 0.6
-              }
-            },
-            "offset": {
-              "x": 0,
-              "y": 0.9,
-              "z": 0
-            }
-          },
-          "kind": "kinematic",
-          "fixed_rotation": true
         }
       }
     }
