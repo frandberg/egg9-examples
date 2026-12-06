@@ -15,16 +15,15 @@
   "nodes": [
     {
       "mesh": 0,
-      "name": "coast_line_01"
+      "name": "coast_line_02"
     }
   ],
   "materials": [
     {
       "doubleSided": true,
-      "name": "coast_line_01",
+      "name": "coast_line_02",
       "normalTexture": {
-        "index": 0,
-        "scale": 2
+        "index": 0
       },
       "pbrMetallicRoughness": {
         "baseColorTexture": {
@@ -70,79 +69,79 @@
   "images": [
     {
       "mimeType": "image/jpeg",
-      "name": "coast_line_01_nor_gl",
-      "uri": "textures/coast_line_01_nor_gl_2k.jpg"
+      "name": "coast_line_02_nor_gl",
+      "uri": "textures/coast_line_02_nor_gl_4k.jpg"
     },
     {
       "mimeType": "image/jpeg",
-      "name": "coast_line_01_diff",
-      "uri": "textures/coast_line_01_diff_2k.jpg"
+      "name": "coast_line_02_diff",
+      "uri": "textures/coast_line_02_diff_4k.jpg"
     },
     {
       "mimeType": "image/jpeg",
-      "name": "coast_line_01_rough",
-      "uri": "textures/coast_line_01_arm_2k.jpg"
+      "name": "coast_line_02_rough",
+      "uri": "textures/coast_line_02_arm_4k.jpg"
     }
   ],
   "accessors": [
     {
       "bufferView": 0,
       "componentType": 5126,
-      "count": 272608,
+      "count": 383936,
       "max": [
-        28.472793579101562,
-        1.4662021398544312,
-        22.200725555419922
+        22.90814208984375,
+        1.6950998306274414,
+        12.479026794433594
       ],
       "min": [
-        -26.139019012451172,
-        -1.167576551437378,
-        -20.763442993164062
+        -22.731002807617188,
+        -0.5916532278060913,
+        -10.80163288116455
       ],
       "type": "VEC3"
     },
     {
       "bufferView": 1,
       "componentType": 5126,
-      "count": 272608,
+      "count": 383936,
       "type": "VEC2"
     },
     {
       "bufferView": 2,
       "componentType": 5126,
-      "count": 272608,
+      "count": 383936,
       "type": "VEC3"
     },
     {
       "bufferView": 3,
       "componentType": 5125,
-      "count": 1618473,
+      "count": 2270820,
       "type": "SCALAR"
     }
   ],
   "bufferViews": [
     {
       "buffer": 0,
-      "byteLength": 3271296,
+      "byteLength": 4607232,
       "byteOffset": 0,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 2180864,
-      "byteOffset": 3271296,
+      "byteLength": 3071488,
+      "byteOffset": 4607232,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 3271296,
-      "byteOffset": 5452160,
+      "byteLength": 4607232,
+      "byteOffset": 7678720,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 6473892,
-      "byteOffset": 8723456,
+      "byteLength": 9083280,
+      "byteOffset": 12285952,
       "target": 34963
     }
   ],
@@ -154,8 +153,8 @@
   ],
   "buffers": [
     {
-      "byteLength": 15197348,
-      "uri": "coast_line_01.bin"
+      "byteLength": 21369232,
+      "uri": "coast_line_02.bin"
     }
   ]
 }

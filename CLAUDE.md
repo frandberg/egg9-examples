@@ -323,16 +323,19 @@ courtyard's to show, and a scan's millions of triangles as a level's collision m
 scene is for.
 
 - **Five scans from Poly Haven, CC0** (`assets/models/`, by Rob Tuytel and Rico Cilliers), each as
-  Poly Haven ships it — a `.gltf`, its `.bin` and its 2K `textures/` beside it, its color, normal and
+  Poly Haven ships it — a `.gltf`, its `.bin` and its `textures/` beside it, its color, normal and
   ARM (occlusion, roughness, metalness) images JPEGs — so a newer download drops in under the same
   names. Each is a mesh:
   - `coast_line_01` and `coast_line_02`, ground — a stony beach 54 × 43 m and a strip 46 × 23 m;
   - `coast_rocks_01` and `coast_rocks_02`, rock shelves 60 and 50 m across;
   - `coastal_cliff_04`, a cliff 87 m long and 10 m high, 1.5 million triangles.
-  Together about 4.8 million triangles, each mesh cut into clusters at bake and drawn by them, 177 MB
-  of sources. **At 2K a scan is soft up close**: one texture over 45 to 87 m is 2.5 to 4 cm a texel,
-  several pixels each at a walker's height — the texture's, not the level of detail's, which draws the
-  full surface there.
+  Together about 4.8 million triangles, each mesh cut into clusters at bake and drawn by them.
+- **The ground is 4K, the rocks and the cliff 2K.** One texture covers a whole scan, so at 2K the
+  beach is 2.5 cm a texel, several pixels each at eye height, and soft — the texture's, not the level
+  of detail's, which draws the full surface there. The coast lines are what the view looks down on, so
+  theirs are 4K (`_4k` in their names, 1.3 cm a texel); the rest are seen from farther and stay 2K.
+  Each 4K page is about 90 MB on the GPU with its mips, against 22 at 2K, since the engine keeps
+  textures uncompressed — about 730 MB for the cove's fifteen.
 - **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
   overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
   behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
@@ -341,5 +344,5 @@ scene is for.
   dark, smooth and not a light's caster. The camera's far plane, 2.5 km, reaches past where it ends.
 - **Its scene is `assets/scenes/cove.json`**: the scans, the sea, the courtyard's sun casting a shadow
   60 m out, a daylight ambient and sky, and the starting camera at a walker's eye height on the beach,
-  facing the cliff. **It loads in seconds when built optimized and in about twenty-five in
-  a debug build**, which decodes fifteen 2K JPEGs and makes their mips on the CPU unoptimized.
+  facing the cliff. **It loads in seconds when built optimized and in about forty in
+  a debug build**, which decodes fifteen JPEGs and makes their mips on the CPU unoptimized.

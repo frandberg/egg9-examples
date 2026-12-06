@@ -193,7 +193,7 @@
   {
     "name": "coast_line_01",
     "uuid": "b43a99d2-b936-4748-8daa-d08953576285",
-    "source_path": "models/coast_line_01/coast_line_01_2k.gltf",
+    "source_path": "models/coast_line_01/coast_line_01_4k.gltf",
     "metadata": {
       "mesh": {
         "max_simplified_levels": 4,
@@ -204,7 +204,7 @@
   {
     "name": "coast_line_02",
     "uuid": "733978da-9a60-445f-99fc-f0d5dc116a2c",
-    "source_path": "models/coast_line_02/coast_line_02_2k.gltf",
+    "source_path": "models/coast_line_02/coast_line_02_4k.gltf",
     "metadata": {
       "mesh": {
         "max_simplified_levels": 4,
