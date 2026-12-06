@@ -44,6 +44,10 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     (`Platformer.zig`), a 3D scene the walk (`Courtyard.zig`), each made in place in `Game.running`
     and handed every callback. Each is a game of its own — its renderer, its world, its meaning —
     and neither knows the other.
+  - **Tab goes to the other example** — the courtyard from the level, the level from the courtyard or
+    any other scene: the game running stopped and the next started on its scene, a plain run's one
+    way to reach the courtyard. A game that fails to start leaves none running, its error the
+    update's; Tab tries again.
     Game data — the running scene, its camera and physics, the renderer — is the game's. The asset
     *manager* is not: the game names assets by uuid and reaches them through `ctx.assets`.
   - **The program is `src/root.zig`: the game, its platform, its window and where it starts** — a

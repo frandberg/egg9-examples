@@ -6,10 +6,13 @@
 //!
 //! Which game runs is the scene's kind, read from its file before it is loaded
 //! (`engine.scene.loadFormat`): each kind is loaded into its own world, drawn by its own renderer.
+//! Tab goes to the other example — the level from the courtyard or any other scene, the courtyard from
+//! the level — stopping the game running and starting the next on its scene.
 
 const std = @import("std");
 const engine = @import("egg-9");
 const application = @import("application");
+const asset_names = @import("asset_names");
 
 const Platformer = @import("Platformer.zig");
 const Courtyard = @import("Courtyard.zig");
@@ -29,48 +32,79 @@ pub const declaration: application.Declaration = .{
     .start_scene = true,
 };
 
-/// The game running, by the kind of the scene it was started on.
-running: union(enum) {
+ctx: application.Context(declaration),
+/// The scene the game running was started on.
+scene: engine.asset.SceneHandle,
+/// The game running, by the kind of `scene`; `null` when starting it failed, until Tab starts another.
+running: ?Running,
+
+const Running = union(enum) {
     platformer: Platformer,
     courtyard: Courtyard,
-},
+};
 
-/// What each callback can fail with: reading the scene's kind, then its game's own.
+/// What each callback can fail with: reading a scene's kind and starting its game; then the game's own
+/// step, or starting the next on Tab; then drawing.
 pub const InitError = engine.scene.LoadFormatError || Platformer.InitError || Courtyard.InitError;
-pub const UpdateError = Platformer.UpdateError || Courtyard.UpdateError;
+pub const UpdateError = Platformer.UpdateError || Courtyard.UpdateError || InitError;
 pub const RenderError = Platformer.RenderError || Courtyard.RenderError;
 
 pub fn onInit(self: *Game, ctx: application.Context(declaration), start_scene: engine.asset.SceneHandle) InitError!void {
-    // Each game is made in place: its world keeps a pointer to its renderer.
-    switch (try engine.scene.loadFormat(ctx.allocator, ctx.assets, start_scene)) {
+    self.* = .{ .ctx = ctx, .scene = start_scene, .running = null };
+    try self.start(start_scene);
+}
+
+pub fn onDeinit(self: *Game) void {
+    self.stop();
+}
+
+/// The game `scene`'s kind runs, started on it. Each game is made in place: its world keeps a pointer
+/// to its renderer. A game that fails to start leaves none running.
+fn start(self: *Game, scene: engine.asset.SceneHandle) InitError!void {
+    self.scene = scene;
+    switch (try engine.scene.loadFormat(self.ctx.allocator, self.ctx.assets, scene)) {
         .scene2d => {
             self.running = .{ .platformer = undefined };
-            try self.running.platformer.init(ctx, start_scene);
+            self.running.?.platformer.init(self.ctx, scene) catch |err| {
+                self.running = null;
+                return err;
+            };
         },
         .scene3d => {
             self.running = .{ .courtyard = undefined };
-            try self.running.courtyard.init(ctx, start_scene);
+            self.running.?.courtyard.init(self.ctx, scene) catch |err| {
+                self.running = null;
+                return err;
+            };
         },
     }
 }
 
-pub fn onDeinit(self: *Game) void {
-    switch (self.running) {
+/// The game running stopped, its world and renderer freed.
+fn stop(self: *Game) void {
+    if (self.running) |*running| switch (running.*) {
         inline else => |*game| game.deinit(),
-    }
+    };
+    self.running = null;
 }
 
 pub fn onUpdate(self: *Game, input: engine.Input, time_step: std.Io.Duration) UpdateError!application.Request {
     // Asked of the host rather than done: the runtime ends the program, the editor stops playing.
     if (input.wasKeyPressed(.escape)) return .quit;
-    switch (self.running) {
-        inline else => |*game| try game.update(input, time_step),
+    if (input.wasKeyPressed(.tab)) {
+        const next = if (self.scene.eql(asset_names.level)) asset_names.courtyard else asset_names.level;
+        self.stop();
+        try self.start(next);
+        return .none;
     }
+    if (self.running) |*running| switch (running.*) {
+        inline else => |*game| try game.update(input, time_step),
+    };
     return .none;
 }
 
 pub fn onRender(self: *Game, frame: engine.rendering.Frame, step_fraction: f32) RenderError!void {
-    switch (self.running) {
+    if (self.running) |*running| switch (running.*) {
         inline else => |*game| try game.render(frame, step_fraction),
-    }
+    };
 }

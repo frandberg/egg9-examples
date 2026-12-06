@@ -7,7 +7,7 @@ One [egg-9](https://github.com/frandberg/egg-9) project whose scenes are the eng
   lights, bloom and 3D physics.
 
 The game runs a 2D scene as the platformer and a 3D scene as the walk, so the editor plays whichever
-scene is open.
+scene is open. It starts on the level; Tab switches between the two.
 
 ## Running
 
@@ -30,6 +30,7 @@ The editor and `egg9` build the project against the egg-9 they were built from.
   wheel to zoom, F1 for the physics view, Escape to quit.
 - **Courtyard:** right mouse button to look, W/A/S/D to walk, Space to jump, F1 for the physics view,
   Escape to quit.
+- **Either:** Tab to go to the other.
 
 ## Licenses
 
