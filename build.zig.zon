@@ -1,0 +1,22 @@
+.{
+    .name = .examples,
+    .version = "0.0.0",
+    .fingerprint = 0x7bd0ad45cdc608d0, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        // By URL, a commit of egg-9: what the project builds against on its own. The editor and `egg9`
+        // build it against the egg-9 they were built from instead (`--fork`), so a checkout of egg-9 is
+        // what it is worked on with.
+        .egg_9 = .{
+            .url = "https://github.com/frandberg/egg-9/archive/ebde21834f9fb8a34c186bece7ca9d1233eb3c02.tar.gz",
+            .hash = "egg_9-0.1.0-9a4Js9NLvACPG0ud-bqEVKsfcQm1kLRi3-YKoYKji9-t",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "project.zon",
+        "src",
+        "assets",
+    },
+}
