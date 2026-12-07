@@ -267,7 +267,7 @@
   {
     "name": "coast_sand",
     "uuid": "a6710541-4a89-44d9-80ab-5df8dbcf6718",
-    "source_path": "textures/coast_sand_03/coast_sand_03_diff_2k.jpg",
+    "source_path": "models/coast_sand_03/coast_sand_03_diff_2k.jpg",
     "metadata": {
       "texture": {
         "color_space": "srgb",
@@ -280,7 +280,7 @@
   {
     "name": "coast_sand_normals",
     "uuid": "f130a440-bc1c-4303-bea9-4c7fa807154c",
-    "source_path": "textures/coast_sand_03/coast_sand_03_nor_gl_2k.jpg",
+    "source_path": "models/coast_sand_03/coast_sand_03_nor_gl_2k.jpg",
     "metadata": {
       "texture": {
         "color_space": "linear",
@@ -288,6 +288,36 @@
         "filter": "linear",
         "mipmaps": true
       }
+    }
+  },
+  {
+    "name": "sand_plane",
+    "uuid": "190bb5f8-344b-43d4-aedc-2bc4bc9ab290",
+    "source_path": "models/coast_sand_03/sand_plane.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "sand_plane_low",
+    "uuid": "4414d8e4-bcaf-4b6d-966c-44ce7cfd22f0",
+    "source_path": "models/coast_sand_03/sand_plane_low.gltf",
+    "metadata": {
+      "mesh": {
+        "max_simplified_levels": 4,
+        "clusters": true
+      }
+    }
+  },
+  {
+    "name": "detail",
+    "uuid": "0d5c2b78-6545-4de9-a59d-41c893985c48",
+    "source_path": "scenes/detail.json",
+    "metadata": {
+      "scene": {}
     }
   }
 ]

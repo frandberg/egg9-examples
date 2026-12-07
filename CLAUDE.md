@@ -45,9 +45,9 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     (`Platformer.zig`), a 3D scene the walk (`Walk.zig`), each made in place in `Game.running`
     and handed every callback. Each is a game of its own — its renderer, its world, its meaning —
     and neither knows the other.
-  - **Tab goes to the next example** — the level, the courtyard, the cove, then the level again, and
-    the level from any other scene: the game running stopped and the next started on its scene, a
-    plain run's one way to reach the 3D scenes. A game that fails to start leaves none running, its
+  - **Tab goes to the next example** — the level, the courtyard, the cove, the detail test, then the
+    level again, and the level from any other scene: the game running stopped and the next started on
+    its scene, a plain run's one way to reach the 3D scenes. A game that fails to start leaves none running, its
     error the update's; Tab tries again.
     Game data — the running scene, its camera and physics, the renderer — is the game's. The asset
     *manager* is not: the game names assets by uuid and reaches them through `ctx.assets`.
@@ -338,12 +338,13 @@ scene is for.
   textures uncompressed — about 730 MB for the cove's fifteen.
 - **Underfoot the ground is a detail map** (`Mesh.detail_map` on both coast lines): even at 4K a
   texel is 1.3 cm, four pixels or more at eye height, and Poly Haven goes to 8K at most. The detail is
-  `coast_sand` and `coast_sand_normals` (`assets/textures/coast_sand_03/`, Poly Haven's Coast Sand 03,
+  `coast_sand` and `coast_sand_normals` (`assets/models/coast_sand_03/`, Poly Haven's Coast Sand 03,
   CC0, 2K, as Poly Haven ships it), repeating every 3 m, its real size, so its stones are their own
-  size on the beach. The engine adds only what is finer than the scan's texels and fades it out once
-  they are small on the screen, so from a few meters out the beach is the scan's alone. Chosen, not
-  arbitrary: a sandy shingle like the beach's; another texture changes what the ground looks like up
-  close.
+  size on the beach. The engine adds only what is finer than the scan's texels, and nothing once a
+  pixel spans more than one. **It is not the beach's material** — white coral-like pieces with dark
+  gaps, over rounded gray-brown stones — and shows it: a crackle of dark gaps at a few meters out
+  that the scan has not got. A sand closer to the beach's own is what makes it clean; the `detail`
+  scene is where a candidate is judged first.
 - **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
   overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
   behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
@@ -354,3 +355,25 @@ scene is for.
   60 m out, a daylight ambient and sky, and the starting camera at a walker's eye height on the beach,
   facing the cliff. **It loads in seconds when built optimized and in about forty in
   a debug build**, which decodes fifteen JPEGs and makes their mips on the CPU unoptimized.
+
+## The detail test
+
+A known answer for the engine's detail maps (`Mesh.detail_map`), so what a detail map looks like is
+judged against what it should look like rather than by eye alone. **Its scene is
+`assets/scenes/detail.json`**, flown as the cove is: two planes 8 m square, 9 m apart — three repeats
+of their texture, so the same patch of sand lies at the same place on each — under the cove's sun,
+ambient and sky, the starting camera at eye height between them.
+
+- **On the left, `sand_plane_low`**: Coast Sand 03 shrunk to 256 px over its 3 m, 1.2 cm a texel, about
+  a scan's, with the sand at 2K as its detail map at its real size. **On the right, `sand_plane`**:
+  the sand at 2K as its own texture, no detail map — the answer. The engine's detail map is built so
+  a mesh whose texture is its detail's own mip level draws as the whole texture would, so the two
+  should be the same at every distance; a difference is the detail map's.
+- **The shrunk texture is a mip level**: `coast_sand_03_diff_256.png` and `_nor_gl_256.png` are the 2K
+  images box-averaged eight to one, the color in linear light, as the engine averages a mip level. An
+  image shrunk by a tool that averages in sRGB is darker than the detail's own level, by about 4% in
+  linear light here, and the left plane with it.
+- **The planes are made here**, a glTF of one quad each sharing `sand_plane.bin`, their texture
+  coordinates glTF's x and z over 3 — where the detail map lays the sand along a mesh's y — so the
+  shrunk texture and the detail line up. They sit beside the sand in `assets/models/coast_sand_03/`,
+  whose 2K images are the cove's detail textures too, so they are stored once.

@@ -1,5 +1,5 @@
 //! The walk: a 3D scene walked around in first person — what the game runs on any 3D scene
-//! (`Game.zig`): the courtyard walked, the cove flown.
+//! (`Game.zig`): the courtyard walked, the cove and the detail test flown.
 //!
 //! It loads the scene into a live 3D world (`engine.World3D.load`) — every mesh, light and
 //! body, the scene's camera, environment and clear color — drawn by a renderer of its own, and walks

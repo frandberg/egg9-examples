@@ -6,8 +6,9 @@
 //!
 //! Which game runs is the scene's kind, read from its file before it is loaded
 //! (`engine.scene.loadFormat`): each kind is loaded into its own world, drawn by its own renderer.
-//! Tab goes to the next example — the level, the courtyard, the cove, then the level again, and the level
-//! from any other scene — stopping the game running and starting the next on its scene.
+//! Tab goes to the next example — the level, the courtyard, the cove, the detail test, then the level
+//! again, and the level from any other scene — stopping the game running and starting the next on its
+//! scene.
 
 const std = @import("std");
 const engine = @import("egg-9");
@@ -50,7 +51,7 @@ pub const UpdateError = Platformer.UpdateError || Walk.UpdateError || InitError;
 pub const RenderError = Platformer.RenderError || Walk.RenderError;
 
 /// The examples, in the order Tab goes through them.
-const examples = [_]engine.asset.SceneHandle{ asset_names.level, asset_names.courtyard, asset_names.cove };
+const examples = [_]engine.asset.SceneHandle{ asset_names.level, asset_names.courtyard, asset_names.cove, asset_names.detail };
 
 pub fn onInit(self: *Game, ctx: application.Context(declaration), start_scene: engine.asset.SceneHandle) InitError!void {
     self.* = .{ .ctx = ctx, .scene = start_scene, .running = null };

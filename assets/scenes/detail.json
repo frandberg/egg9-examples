@@ -1,0 +1,170 @@
+{
+  "format": "egg9.scene3d",
+  "version": 2,
+  "settings": {
+    "environment": {
+      "ambient": {
+        "r": 0.32,
+        "g": 0.38,
+        "b": 0.48,
+        "a": 1
+      },
+      "exposure": 1,
+      "tonemap": "aces",
+      "bloom": {
+        "threshold": 1,
+        "intensity": 0.15
+      }
+    },
+    "clear_color": {
+      "r": 0.52,
+      "g": 0.68,
+      "b": 0.86,
+      "a": 1
+    },
+    "gravity": {
+      "x": 0,
+      "y": -9.8,
+      "z": 0
+    },
+    "camera": "c02261a5-1a94-4597-80c4-36f81a2a97d2"
+  },
+  "entities": [
+    {
+      "uuid": "23d669df-f399-4701-9c89-5efa4b14f45f",
+      "components": {
+        "tag": "reference",
+        "transform": {
+          "position": {
+            "x": 4.5,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "mesh": {
+          "mesh": "190bb5f8-344b-43d4-aedc-2bc4bc9ab290",
+          "cast_shadows": true,
+          "detail_map": null
+        }
+      }
+    },
+    {
+      "uuid": "3134b507-3091-4b99-884e-aa06a82abad7",
+      "components": {
+        "tag": "sun",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 30,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0.43409288,
+            "y": 0.40272447,
+            "z": -0.22601287,
+            "w": 0.773495
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "light": {
+          "color": {
+            "r": 1,
+            "g": 0.93,
+            "b": 0.82,
+            "a": 1
+          },
+          "intensity": 3.2,
+          "kind": {
+            "directional": {
+              "shadow": {
+                "distance": 60
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "c02261a5-1a94-4597-80c4-36f81a2a97d2",
+      "components": {
+        "tag": "eye",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 1.6,
+            "z": -5
+          },
+          "rotation": {
+            "x": 0.17410813,
+            "y": 0,
+            "z": 0,
+            "w": 0.98472655
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "camera": {
+          "projection": {
+            "perspective": {
+              "fov_y": 1,
+              "near": 0.1,
+              "far": 200
+            }
+          }
+        }
+      }
+    },
+    {
+      "uuid": "f350cb97-d595-4b24-9b0f-03b3d2ab29f4",
+      "components": {
+        "tag": "detailed",
+        "transform": {
+          "position": {
+            "x": -4.5,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "mesh": {
+          "mesh": "4414d8e4-bcaf-4b6d-966c-44ce7cfd22f0",
+          "cast_shadows": true,
+          "detail_map": {
+            "color": "a6710541-4a89-44d9-80ab-5df8dbcf6718",
+            "normal": "f130a440-bc1c-4303-bea9-4c7fa807154c",
+            "size": 3,
+            "strength": 1
+          }
+        }
+      }
+    }
+  ]
+}
