@@ -263,5 +263,31 @@
     "metadata": {
       "scene": {}
     }
+  },
+  {
+    "name": "coast_sand",
+    "uuid": "a6710541-4a89-44d9-80ab-5df8dbcf6718",
+    "source_path": "textures/coast_sand_03/coast_sand_03_diff_2k.jpg",
+    "metadata": {
+      "texture": {
+        "color_space": "srgb",
+        "pixels_per_unit": 100,
+        "filter": "linear",
+        "mipmaps": true
+      }
+    }
+  },
+  {
+    "name": "coast_sand_normals",
+    "uuid": "f130a440-bc1c-4303-bea9-4c7fa807154c",
+    "source_path": "textures/coast_sand_03/coast_sand_03_nor_gl_2k.jpg",
+    "metadata": {
+      "texture": {
+        "color_space": "linear",
+        "pixels_per_unit": 100,
+        "filter": "linear",
+        "mipmaps": true
+      }
+    }
   }
 ]

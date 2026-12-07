@@ -41,5 +41,6 @@ The font is Inter, under the SIL Open Font License (`assets/fonts/OFL.txt`). The
 `assets/models/` are from [Poly Haven](https://polyhaven.com), CC0, by Rob Tuytel and Rico Cilliers:
 [Coast Line 01](https://polyhaven.com/a/coast_line_01), [Coast Line 02](https://polyhaven.com/a/coast_line_02),
 [Coast Rocks 01](https://polyhaven.com/a/coast_rocks_01), [Coast Rocks 02](https://polyhaven.com/a/coast_rocks_02)
-and [Coastal Cliff 04](https://polyhaven.com/a/coastal_cliff_04). Everything else was made for these
-examples.
+and [Coastal Cliff 04](https://polyhaven.com/a/coastal_cliff_04); the detail laid over its beach in
+`assets/textures/coast_sand_03/` is [Coast Sand 03](https://polyhaven.com/a/coast_sand_03), CC0, by Rob
+Tuytel. Everything else was made for these examples.

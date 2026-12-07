@@ -336,6 +336,14 @@ scene is for.
   theirs are 4K (`_4k` in their names, 1.3 cm a texel); the rest are seen from farther and stay 2K.
   Each 4K page is about 90 MB on the GPU with its mips, against 22 at 2K, since the engine keeps
   textures uncompressed — about 730 MB for the cove's fifteen.
+- **Underfoot the ground is a detail map** (`Mesh.detail_map` on both coast lines): even at 4K a
+  texel is 1.3 cm, four pixels or more at eye height, and Poly Haven goes to 8K at most. The detail is
+  `coast_sand` and `coast_sand_normals` (`assets/textures/coast_sand_03/`, Poly Haven's Coast Sand 03,
+  CC0, 2K, as Poly Haven ships it), repeating every 3 m, its real size, so its stones are their own
+  size on the beach. The engine adds only what is finer than the scan's texels and fades it out once
+  they are small on the screen, so from a few meters out the beach is the scan's alone. Chosen, not
+  arbitrary: a sandy shingle like the beach's; another texture changes what the ground looks like up
+  close.
 - **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
   overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
   behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
