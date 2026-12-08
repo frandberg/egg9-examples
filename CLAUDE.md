@@ -300,7 +300,8 @@ exercised on, as the level is for 2D.
   through the level (`World3D.moveAndSlide`), stepping up 35 cm and kept on what it walks down, and
   pushing a crate it walks into by handing it its speed, each step after the world's update so a frame
   between steps draws the walk and the camera from where they were; F1 draws the physics (`World3D.drawDebug`) —
-  its own capsule round the eyes among it. Speeds, the jump and the eye height are the game's, as a
+  its own capsule round the eyes among it — and F2 colors what the level of detail drew, each triangle,
+  then each cluster, then lit again (`Renderer3D.setColoring`). Speeds, the jump and the eye height are the game's, as a
   platformer's feel is. Its player is the courtyard's, by the uuid the build generates from it
   (`players`); a scene with none — the cove, or one the editor plays — is flown with
   `engine.camera.Fly3D`, at 12 m/s.

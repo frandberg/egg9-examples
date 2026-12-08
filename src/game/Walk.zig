@@ -6,8 +6,10 @@
 //! the tagged `player` through it in first person: the right mouse button held to look, W, A, S and D
 //! along the ground where it faces, Space to jump, falling by the scene's gravity, the camera at its
 //! eyes. Its body is a kinematic capsule slid through the level (`World3D.moveAndSlide`), stepping up
-//! onto what is low enough and kept on what it walks down. F1 shows the physics as lines. A scene with
-//! no player — one the editor plays — is flown instead (`engine.camera.Fly3D`).
+//! onto what is low enough and kept on what it walks down. F1 shows the physics as lines; F2 colors each
+//! triangle, then each cluster, the level of detail drew, then lights the scene again
+//! (`Renderer3D.setColoring`). A scene with no player — one the editor plays — is flown instead
+//! (`engine.camera.Fly3D`).
 
 const std = @import("std");
 const engine = @import("egg-9");
@@ -93,6 +95,10 @@ pub fn deinit(self: *Walk) void {
 
 pub fn update(self: *Walk, input: engine.Input, time_step: std.Io.Duration) UpdateError!void {
     if (input.wasKeyPressed(.f1)) self.show_physics = !self.show_physics;
+    if (input.wasKeyPressed(.f2)) {
+        const colorings = std.enums.values(engine.renderer3d.Renderer3D.Coloring);
+        self.renderer.setColoring(colorings[(@intFromEnum(self.renderer.coloring) + 1) % colorings.len]);
+    }
     const dt = engine.utils.time.seconds(time_step);
     // The world's step begins the game's, so a frame drawn between steps draws the walk and the camera
     // from where they were as the step began.

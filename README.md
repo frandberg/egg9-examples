@@ -34,8 +34,9 @@ The editor and `egg9` build the project against the egg-9 they were built from.
 - **Level:** arrows or A/D to run, Space/Up/W to jump, Down + jump to drop through a plank, the scroll
   wheel to zoom, F1 for the physics view, Escape to quit.
 - **Courtyard:** right mouse button to look, W/A/S/D to walk, Space to jump, F1 for the physics view,
-  Escape to quit.
-- **Cove:** right mouse button to look, W/A/S/D to fly, Q/E down and up, Escape to quit.
+  F2 to color each triangle, then each cluster, Escape to quit.
+- **Cove:** right mouse button to look, W/A/S/D to fly, Q/E down and up, F2 to color each triangle,
+  then each cluster, Escape to quit.
 - **Any:** Tab to go to the next.
 
 ## Licenses
