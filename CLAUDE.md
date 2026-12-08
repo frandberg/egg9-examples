@@ -338,13 +338,16 @@ scene is for.
   textures uncompressed — about 730 MB for the cove's fifteen.
 - **Underfoot the ground is a detail map** (`Mesh.detail_map` on both coast lines): even at 4K a
   texel is 1.3 cm, four pixels or more at eye height, and Poly Haven goes to 8K at most. The detail is
-  `coast_sand` and `coast_sand_normals` (`assets/models/coast_sand_03/`, Poly Haven's Coast Sand 03,
-  CC0, 2K, as Poly Haven ships it), repeating every 3 m, its real size, so its stones are their own
-  size on the beach. The engine adds only what is finer than the scan's texels, and nothing once a
-  pixel spans more than one. **It is not the beach's material** — white coral-like pieces with dark
-  gaps, over rounded gray-brown stones — and shows it: a crackle of dark gaps at a few meters out
-  that the scan has not got. A sand closer to the beach's own is what makes it clean; the `detail`
-  scene is where a candidate is judged first.
+  `rocky_trail` and `rocky_trail_normals` (`assets/textures/rocky_trail/`, Poly Haven's Rocky Trail,
+  CC0, 2K, as Poly Haven ships it), repeating every 2 m, its real size. The engine adds only what is
+  finer than the scan's texels, and nothing once a pixel spans more than one — so what is chosen is
+  what a texture looks like below a centimeter, laid over the scan's own stones: **grit and chips,
+  gray-brown, with no dark gaps between larger pieces**, which would draw a crackle of outlines over
+  stones the scan has elsewhere. Chosen over Poly Haven's gravels and pebbles by that band — its
+  contrast, its dark tail and its color against the scan's finest octave — and by the cove seen with
+  each. Pebble textures draw their pebbles' outlines across the scan's; Coast Sand 03's coral
+  fragments, a crackle; Gray Rocks, a network of dried-mud cracks and moss. On coast line 02's seaweed
+  no stone matches, and Rocky Trail is the quietest there.
 - **Placed to touch, edges under each other**: a scan's edges dip a meter or two, so each piece
   overlaps its neighbor by more than that, the neighbor's surface over its edge. The cliff stands
   behind the beach with its face toward it, the strip to the west, a shelf to the east and one to the
@@ -376,4 +379,4 @@ ambient and sky, the starting camera at eye height between them.
 - **The planes are made here**, a glTF of one quad each sharing `sand_plane.bin`, their texture
   coordinates glTF's x and z over 3 — where the detail map lays the sand along a mesh's y — so the
   shrunk texture and the detail line up. They sit beside the sand in `assets/models/coast_sand_03/`,
-  whose 2K images are the cove's detail textures too, so they are stored once.
+  its 2K images the test's detail textures.

@@ -45,5 +45,7 @@ The font is Inter, under the SIL Open Font License (`assets/fonts/OFL.txt`). The
 [Coast Line 01](https://polyhaven.com/a/coast_line_01), [Coast Line 02](https://polyhaven.com/a/coast_line_02),
 [Coast Rocks 01](https://polyhaven.com/a/coast_rocks_01), [Coast Rocks 02](https://polyhaven.com/a/coast_rocks_02)
 and [Coastal Cliff 04](https://polyhaven.com/a/coastal_cliff_04); the detail laid over its beach in
-`assets/models/coast_sand_03/` is [Coast Sand 03](https://polyhaven.com/a/coast_sand_03), CC0, by Rob
-Tuytel. Everything else was made for these examples.
+`assets/textures/rocky_trail/` is [Rocky Trail](https://polyhaven.com/a/rocky_trail), CC0, by Amal
+Kumar; the detail test's sand in `assets/models/coast_sand_03/` is
+[Coast Sand 03](https://polyhaven.com/a/coast_sand_03), CC0, by Rob Tuytel. Everything else was made
+for these examples.

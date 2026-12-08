@@ -56,9 +56,9 @@
           "mesh": "b43a99d2-b936-4748-8daa-d08953576285",
           "cast_shadows": true,
           "detail_map": {
-            "color": "a6710541-4a89-44d9-80ab-5df8dbcf6718",
-            "normal": "f130a440-bc1c-4303-bea9-4c7fa807154c",
-            "size": 3,
+            "color": "ce0fc3d9-838a-4ee8-9404-0ed97028fd7b",
+            "normal": "7f76c36e-b1e8-4b30-978c-28234d2b7f27",
+            "size": 2,
             "strength": 1
           }
         }
@@ -181,9 +181,9 @@
           "mesh": "733978da-9a60-445f-99fc-f0d5dc116a2c",
           "cast_shadows": true,
           "detail_map": {
-            "color": "a6710541-4a89-44d9-80ab-5df8dbcf6718",
-            "normal": "f130a440-bc1c-4303-bea9-4c7fa807154c",
-            "size": 3,
+            "color": "ce0fc3d9-838a-4ee8-9404-0ed97028fd7b",
+            "normal": "7f76c36e-b1e8-4b30-978c-28234d2b7f27",
+            "size": 2,
             "strength": 1
           }
         }

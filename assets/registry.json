@@ -319,5 +319,31 @@
     "metadata": {
       "scene": {}
     }
+  },
+  {
+    "name": "rocky_trail",
+    "uuid": "ce0fc3d9-838a-4ee8-9404-0ed97028fd7b",
+    "source_path": "textures/rocky_trail/rocky_trail_diff_2k.jpg",
+    "metadata": {
+      "texture": {
+        "color_space": "srgb",
+        "pixels_per_unit": 100,
+        "filter": "linear",
+        "mipmaps": true
+      }
+    }
+  },
+  {
+    "name": "rocky_trail_normals",
+    "uuid": "7f76c36e-b1e8-4b30-978c-28234d2b7f27",
+    "source_path": "textures/rocky_trail/rocky_trail_nor_gl_2k.jpg",
+    "metadata": {
+      "texture": {
+        "color_space": "linear",
+        "pixels_per_unit": 100,
+        "filter": "linear",
+        "mipmaps": true
+      }
+    }
   }
 ]
