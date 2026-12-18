@@ -25,6 +25,7 @@ const Game = @This();
 pub const declaration: application.Declaration = .{
     .canvases = &.{.main},
     .gpu = true,
+    .audio = false,
     .time_step = application.hertz(60),
     .on_close = .quit,
     // A world keeps its drawables resolved from the assets it loaded: a reload would leave them

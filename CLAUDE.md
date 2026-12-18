@@ -37,7 +37,7 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
 - **A game and the platform it runs on, apart** (`application`).
   - **The game is `src/game/`, a module of its own** (`game`): `Game` in `Game.zig`, and `root.zig`
     exporting it. **`Game` is the app**: it declares the one canvas it draws to (`.main`), the device,
-    its 60 Hz step, that closing quits and that it starts on a scene, and is handed the canvas, its
+    no audio, its 60 Hz step, that closing quits and that it starts on a scene, and is handed the canvas, its
     input, the device and the scene by whatever runs it — the runtime alone, or the editor playing the
     scene. It never creates a window and never quits: Escape returns `.quit` from `onUpdate`, and its
     host decides what that means.
