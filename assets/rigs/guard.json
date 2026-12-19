@@ -1,38 +1,232 @@
 {
-  "format": "egg9.rig", "version": 1,
+  "format": "egg9.rig",
+  "version": 2,
   "pixels_per_unit": 16,
   "bones": [
-    { "name": "root" },
-    { "name": "body", "parent": "root", "y": 8, "length": 12 },
-    { "name": "head", "parent": "body", "y": 12, "length": 8 },
-    { "name": "leg_l", "parent": "root", "x": -2, "y": 8, "rotation": -90, "length": 8 },
-    { "name": "leg_r", "parent": "root", "x": 2, "y": 8, "rotation": -90, "length": 8 },
-    { "name": "arm_l", "parent": "body", "x": -4, "y": 10, "rotation": -90, "length": 6 },
-    { "name": "forearm_l", "parent": "arm_l", "x": 6, "length": 6 },
-    { "name": "arm_r", "parent": "body", "x": 4, "y": 10, "rotation": -90, "length": 6 },
-    { "name": "forearm_r", "parent": "arm_r", "x": 6, "length": 6 },
-    { "name": "hand_r", "parent": "forearm_r", "x": 6 }
+    {
+      "name": "root"
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "y": 8,
+      "length": 12
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "y": 12,
+      "length": 8
+    },
+    {
+      "name": "cape",
+      "parent": "body",
+      "y": 11,
+      "rotation": -90,
+      "length": 7
+    },
+    {
+      "name": "cape_low",
+      "parent": "cape",
+      "x": 7,
+      "length": 7
+    },
+    {
+      "name": "leg_l",
+      "parent": "root",
+      "x": -2,
+      "y": 8,
+      "rotation": -90,
+      "length": 8
+    },
+    {
+      "name": "leg_r",
+      "parent": "root",
+      "x": 2,
+      "y": 8,
+      "rotation": -90,
+      "length": 8
+    },
+    {
+      "name": "arm_l",
+      "parent": "body",
+      "x": -4,
+      "y": 10,
+      "rotation": -90,
+      "length": 6
+    },
+    {
+      "name": "forearm_l",
+      "parent": "arm_l",
+      "x": 6,
+      "length": 6
+    },
+    {
+      "name": "arm_r",
+      "parent": "body",
+      "x": 4,
+      "y": 10,
+      "rotation": -90,
+      "length": 6
+    },
+    {
+      "name": "forearm_r",
+      "parent": "arm_r",
+      "x": 6,
+      "length": 6
+    },
+    {
+      "name": "hand_r",
+      "parent": "forearm_r",
+      "x": 6
+    }
   ],
   "slots": [
-    { "name": "arm_l", "bone": "arm_l", "attachment": "upper_arm" },
-    { "name": "forearm_l", "bone": "forearm_l", "attachment": "forearm" },
-    { "name": "leg_l", "bone": "leg_l", "attachment": "leg" },
-    { "name": "leg_r", "bone": "leg_r", "attachment": "leg" },
-    { "name": "body", "bone": "body", "attachment": "torso" },
-    { "name": "head", "bone": "head", "attachment": "head" },
-    { "name": "weapon", "bone": "hand_r", "attachment": "sword" },
-    { "name": "arm_r", "bone": "arm_r", "attachment": "upper_arm" },
-    { "name": "forearm_r", "bone": "forearm_r", "attachment": "forearm" }
+    {
+      "name": "cape",
+      "bone": "cape",
+      "attachment": "cape"
+    },
+    {
+      "name": "arm_l",
+      "bone": "arm_l",
+      "attachment": "upper_arm"
+    },
+    {
+      "name": "forearm_l",
+      "bone": "forearm_l",
+      "attachment": "forearm"
+    },
+    {
+      "name": "leg_l",
+      "bone": "leg_l",
+      "attachment": "leg"
+    },
+    {
+      "name": "leg_r",
+      "bone": "leg_r",
+      "attachment": "leg"
+    },
+    {
+      "name": "body",
+      "bone": "body",
+      "attachment": "torso"
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "attachment": "head"
+    },
+    {
+      "name": "weapon",
+      "bone": "hand_r",
+      "attachment": "sword"
+    },
+    {
+      "name": "arm_r",
+      "bone": "arm_r",
+      "attachment": "arm_long"
+    }
   ],
   "attachments": [
-    { "name": "torso", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "torso", "y": 6 },
-    { "name": "head", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "head", "y": 4 },
-    { "name": "upper_arm", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "upper_arm", "x": 3, "rotation": 90 },
-    { "name": "forearm", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "forearm", "x": 3, "rotation": 90 },
-    { "name": "leg", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "leg", "x": 4, "rotation": 90 },
-    { "name": "sword", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "sword", "y": 4,
-      "points": [{ "name": "tip", "y": 10 }] },
-    { "name": "axe", "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717", "sprite": "axe", "x": 1, "y": 4,
-      "points": [{ "name": "tip", "x": 1, "y": 9 }] }
+    {
+      "name": "torso",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "torso",
+      "y": 6
+    },
+    {
+      "name": "head",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "head",
+      "y": 4
+    },
+    {
+      "name": "upper_arm",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "upper_arm",
+      "x": 3,
+      "rotation": 90
+    },
+    {
+      "name": "forearm",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "forearm",
+      "x": 3,
+      "rotation": 90
+    },
+    {
+      "name": "leg",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "leg",
+      "x": 4,
+      "rotation": 90
+    },
+    {
+      "name": "sword",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "sword",
+      "y": 4,
+      "points": [
+        {
+          "name": "tip",
+          "y": 10
+        }
+      ]
+    },
+    {
+      "name": "axe",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "axe",
+      "x": 1,
+      "y": 4,
+      "points": [
+        {
+          "name": "tip",
+          "x": 1,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "name": "cape",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "cape",
+      "x": 7,
+      "rotation": 90,
+      "mesh": {
+        "grid": {
+          "columns": 1,
+          "rows": 4
+        },
+        "bone": "cape",
+        "skin": {
+          "bones": [
+            "cape",
+            "cape_low"
+          ]
+        }
+      }
+    },
+    {
+      "name": "arm_long",
+      "atlas": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+      "sprite": "arm_long",
+      "x": 6,
+      "rotation": 90,
+      "mesh": {
+        "grid": {
+          "columns": 1,
+          "rows": 4
+        },
+        "bone": "arm_r",
+        "skin": {
+          "bones": [
+            "arm_r",
+            "forearm_r"
+          ]
+        }
+      }
+    }
   ]
 }

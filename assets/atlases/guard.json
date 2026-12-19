@@ -133,9 +133,53 @@
       "duration": 100
     },
     {
-      "filename": "axe",
+      "filename": "cape",
       "frame": {
         "x": 44,
+        "y": 2,
+        "w": 8,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 8,
+        "h": 14
+      },
+      "duration": 100
+    },
+    {
+      "filename": "arm_long",
+      "frame": {
+        "x": 54,
+        "y": 2,
+        "w": 3,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 3,
+        "h": 12
+      },
+      "duration": 100
+    },
+    {
+      "filename": "axe",
+      "frame": {
+        "x": 59,
         "y": 2,
         "w": 6,
         "h": 12
@@ -160,8 +204,8 @@
     "image": "guard.png",
     "format": "RGBA8888",
     "size": {
-      "w": 52,
-      "h": 16
+      "w": 67,
+      "h": 18
     },
     "scale": "1",
     "frameTags": []

@@ -108,12 +108,15 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     brightness — and normals by its slope, never read across a frame; the padding extruded as the
     page's is. The script that derives it is not committed (no tools of its own); a real normal map,
     painted or exported, drops in under the same name.
-- **The guard is a rig** (`assets/rigs/guard.json`, registered `guard_rig`): ten bones — legs, a body,
-  a head, two arms of two bones and a hand — nine slots, and seven parts drawn from its own atlas
-  (`atlases/guard.png`, registered `guard`, 16 to a unit, nearest, like the platformer's): a torso, a
-  head, upper arms, forearms, legs, a sword and an axe, the last two with a `tip` point. Its swing
-  (`rigs/guard_swing.json`, `guard_swing`) is a clip of 1.4 s: a wind-up eased `in_back`, the strike, a
-  squash of the body as it lands, `hit` at the strike and `swap` near the end. Placeholder pixel art
+- **The guard is a rig** (`assets/rigs/guard.json`, version 2, registered `guard_rig`): twelve bones —
+  legs, a body, a head, a cape of two bones, two arms of two bones and a hand — and parts drawn from
+  its own atlas (`atlases/guard.png`, registered `guard`, 16 to a unit, nearest, like the platformer's):
+  a torso, a head, the left arm's two parts, legs, a sword and an axe with a `tip` point each, and two
+  **mesh parts**: the right arm, one sprite on a grid of four rows skinned to the arm's two bones by
+  distance (`skin`), so it bends at the elbow rather than stacking two parts; and the cape, a grid
+  skinned to its two bones. Its swing (`rigs/guard_swing.json`, `guard_swing`) is a clip of 1.4 s: a
+  wind-up eased `in_back`, the strike, a squash of the body as it lands, the cape swept back on its
+  bones and flared at its hem by deform keys, `hit` at the strike and `swap` near the end. Placeholder pixel art
   from a script not committed (no tools of its own); a real rig's parts drop in under the same names.
 - **Scale: 16 art pixels to a world unit, 48 screen pixels to a world unit, nearest filtering.** The
   first and the last are the art's own — `pixels_per_unit: 16` and `filter: nearest` on the atlas and

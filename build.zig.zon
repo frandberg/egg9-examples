@@ -8,8 +8,8 @@
         // build it against the egg-9 they were built from instead (`--fork`), so a checkout of egg-9 is
         // what it is worked on with.
         .egg_9 = .{
-            .url = "git+https://github.com/frandberg/egg-9#386e84e4c6352ddcdf3fa088d38459a09c3dd9e7",
-            .hash = "egg_9-0.1.0-9a4Js4hw-gCBzY1-CpOUx7_nh_1CsUvYj7oGU1CyOGC0",
+            .url = "git+https://github.com/frandberg/egg-9#c71ecb741281585f45655854b422c95f5bae7466",
+            .hash = "egg_9-0.1.0-9a4Jsw_T_ADfXt2VebX__0gH-wmTTscJpKr4AP4Gs9K4",
         },
     },
     .paths = .{
