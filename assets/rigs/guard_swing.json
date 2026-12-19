@@ -119,25 +119,6 @@
       ]
     },
     {
-      "bone": "arm_l",
-      "rotate": [
-        {
-          "time": 0,
-          "angle": 0,
-          "ease": "in_out_quad"
-        },
-        {
-          "time": 0.55,
-          "angle": -30,
-          "ease": "in_out_quad"
-        },
-        {
-          "time": 1.4,
-          "angle": 0
-        }
-      ]
-    },
-    {
       "bone": "cape",
       "rotate": [
         {
