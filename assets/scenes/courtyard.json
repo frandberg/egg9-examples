@@ -26,6 +26,27 @@
   },
   "entities": [
     {
+      "uuid": "00c25901-f968-4d11-8504-668381c188af",
+      "components": {
+        "tag": "ambience",
+        "transform": {
+          "position": {
+            "x": 8,
+            "y": 1,
+            "z": 8
+          }
+        },
+        "source": {
+          "sound": "69744171-bf89-4d25-82dd-4906fcca1fe5",
+          "looping": true,
+          "spatial": {
+            "min_distance": 5,
+            "max_distance": 40
+          }
+        }
+      }
+    },
+    {
       "uuid": "02000a74-d7d8-41d7-b45b-9240ceec20e1",
       "components": {
         "tag": "wall_south",

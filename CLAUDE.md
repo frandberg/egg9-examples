@@ -340,6 +340,11 @@ exercised on, as the level is for 2D.
   entity's position. **The editor edits it** (`zig build editor -- ../egg9-examples`, the courtyard opened) in its 3D view
   (egg-9's `editor/CLAUDE.md`, the 3D view): flown through, picked, moved by the gizmo, meshes dragged in from
   the Assets panel, its colliders outlined, and played.
+- **Its `ambience` is placed in the north-east corner** (8, 1, 8): a source playing the `ambience` loop
+  from the start, at its whole volume within 5 m and falling off as the inverse of its distance past
+  that, so walking about the courtyard changes how loud it is and which ear it is in. The walk sets
+  the listener at its camera each step — the walker's eyes, or the flown camera.
+
 ## The cove
 
 A coast to fly over, made of scans: what levels of detail and clusters are seen on, at the size and
