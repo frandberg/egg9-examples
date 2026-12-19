@@ -98,7 +98,7 @@ pub fn update(self: *Walk, input: engine.Input, time_step: std.Io.Duration) Upda
     if (input.wasKeyPressed(.f1)) self.show_physics = !self.show_physics;
     if (input.wasKeyPressed(.f2)) {
         const colorings = std.enums.values(engine.renderer3d.Renderer3D.Coloring);
-        self.renderer.setColoring(colorings[(@intFromEnum(self.renderer.coloring) + 1) % colorings.len]);
+        self.renderer.setColoring(colorings[(@backingInt(self.renderer.coloring) + 1) % colorings.len]);
     }
     const dt = engine.utils.time.seconds(time_step);
     // The world's step begins the game's, so a frame drawn between steps draws the walk and the camera
