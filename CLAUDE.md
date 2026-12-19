@@ -115,6 +115,19 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
   The backgrounds have full chains, the atlas two levels — as deep as its 2 px extrusion keeps sprites
   apart (egg-9's `src/runtime/CLAUDE.md`). Zooming further out than half size would need wider padding in
   `platformer.png`.
+- **The sounds are made, not recorded** (`assets/sounds/`), mono 16-bit WAVs: `jump`, a blip rising
+  from 280 to 760 Hz in 0.16 s, and `coin_sound`, two bell notes, B then E, at 44.1 kHz; `music`, the
+  level's, eight seconds of C, A minor, F and G — a pad, a bass on each root and an arpeggio over it —
+  and `ambience`, the courtyard's, six seconds of wind with a trickle of water under it, at 22.05 kHz.
+  `coin_sound` is named apart from the `coin` prefab, as `crate_mesh` is from `crate`.
+  - **The two that loop are seamless by construction**: the music is rendered into a buffer of its own
+    length, every note's tail wrapped round onto its start, so the last chord's release sounds over the
+    first bar as it would were the piece played again; the ambience's noise is made a second longer and
+    that second crossfaded into its first by equal power, and its swells are whole cycles of the loop.
+    A loop that clicks at its seam is a file to fix here, not the mixer's.
+  - **Synthesized by a short script on Python's standard library**, seeded, so it makes the same
+    bytes; like the normal map's, it is not committed (no tools of its own). A recording or a composed
+    piece drops in under the same name, a WAV or an Ogg Vorbis file.
 - **The courtyard's models are plain shapes in glTF** (`assets/meshes/`): a stone ground
   (`ground_mesh`), a crate with a normal map and no tangents (`crate_mesh`) — MikkTSpace makes them at
   bake — a pillar of a plain color, and an orb glowing past bloom's threshold

@@ -345,5 +345,37 @@
         "mipmaps": true
       }
     }
+  },
+  {
+    "name": "jump",
+    "uuid": "d025ae66-8b68-4d24-8156-a10eeae1c52e",
+    "source_path": "sounds/jump.wav",
+    "metadata": {
+      "sound": {}
+    }
+  },
+  {
+    "name": "coin_sound",
+    "uuid": "0a113af8-cf38-46fc-b07d-194ca417ae76",
+    "source_path": "sounds/coin.wav",
+    "metadata": {
+      "sound": {}
+    }
+  },
+  {
+    "name": "music",
+    "uuid": "20dac053-b65e-4826-94bb-d7b73d57cfad",
+    "source_path": "sounds/music.wav",
+    "metadata": {
+      "sound": {}
+    }
+  },
+  {
+    "name": "ambience",
+    "uuid": "69744171-bf89-4d25-82dd-4906fcca1fe5",
+    "source_path": "sounds/ambience.wav",
+    "metadata": {
+      "sound": {}
+    }
   }
 ]
