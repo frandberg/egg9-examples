@@ -74,7 +74,8 @@ pub fn init(self: *Walk, ctx: Context, scene: engine.asset.SceneHandle) InitErro
     // Made in place: the world keeps a pointer to the renderer.
     self.renderer = try .init(ctx.allocator, ctx.gpu(), .{});
     errdefer self.renderer.deinit();
-    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, scene);
+    // No audio: the game declares none, so a scene's sources are not played.
+    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, null, scene);
     // The player is the tagged entity, moved by its body: without one it is scenery.
     if (for (players) |uuid| {
         if (self.world.findByUuid(uuid)) |id| break id;

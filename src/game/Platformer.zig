@@ -111,7 +111,8 @@ pub fn init(self: *Platformer, ctx: Context, scene: engine.asset.SceneHandle) In
     // Made in place: the world keeps a pointer to the renderer.
     self.renderer = try .init(ctx.allocator, ctx.gpu(), .{});
     errdefer self.renderer.deinit();
-    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, scene);
+    // No audio: the game declares none, so a scene's sources are not played.
+    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, null, scene);
     errdefer self.world.deinit();
     const world = &self.world;
 
