@@ -32,9 +32,11 @@ The editor and `egg9` build the project against the egg-9 they were built from.
 ## Controls
 
 - **Level:** arrows or A/D to run, Space/Up/W to jump, Down + jump to drop through a plank, the scroll
-  wheel to zoom, F1 for the physics view, Escape to quit.
+  wheel to zoom, F1 for the physics view, Escape to quit. On a gamepad: the left stick or the d-pad to
+  run, the bottom face button to jump, down + jump to drop.
 - **Courtyard:** right mouse button to look, W/A/S/D to walk, Space to jump, F1 for the physics view,
-  F2 to color each triangle, then each cluster, Escape to quit.
+  F2 to color each triangle, then each cluster, Escape to quit. On a gamepad: the left stick to walk,
+  the right to look, the bottom face button to jump.
 - **Cove:** right mouse button to look, W/A/S/D to fly, Q/E down and up, F2 to color each triangle,
   then each cluster, Escape to quit.
 - **Any:** Tab to go to the next.

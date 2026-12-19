@@ -34,7 +34,17 @@ const jump_speed: f32 = 5;
 const eye_height: f32 = 1.6;
 /// Radians per pixel the cursor turns the view.
 const look_speed: f32 = 0.003;
+/// How fast a stick pushed all the way turns the view, in radians a second.
+const stick_look_speed: f32 = 2.5;
 const max_pitch = std.math.degreesToRadians(89.0);
+
+/// Walking, looking and jumping, on the keys or any pad: the left stick walks, the right looks.
+const Controls = engine.Input.Actions(enum { move, look, jump });
+const bindings: Controls.Bindings = .{
+    .move = .vector(.{ .up = &.{.key(.w)}, .down = &.{.key(.s)}, .left = &.{.key(.a)}, .right = &.{.key(.d)}, .stick = .left }),
+    .look = .vector(.{ .stick = .right }),
+    .jump = .button(&.{ .key(.space), .pad(.south) }),
+};
 const slide: World3D.Physics.SlideOptions = .{ .step_height = 0.35, .snap_distance = 0.3 };
 
 /// The player: its entity, which has a body, where it starts, which way it looks, and how fast it falls.
@@ -117,8 +127,8 @@ pub fn update(self: *Walk, input: engine.Input, time_step: std.Io.Duration) Upda
     try self.audio.setListener(self.world.camera.transform());
 }
 
-/// The player turned by the cursor while the right button is held, and slid along the ground where it
-/// faces, falling by the scene's gravity and jumping from a floor.
+/// The player turned by the cursor while the right button is held, or by the right stick, and slid
+/// along the ground where it faces, falling by the scene's gravity and jumping from a floor.
 fn walk(self: *Walk, player: *Player, input: engine.Input, dt: f32) UpdateError!void {
     if (input.isMouseButtonDown(.right)) {
         const delta = input.cursorDelta();
@@ -129,15 +139,16 @@ fn walk(self: *Walk, player: *Player, input: engine.Input, dt: f32) UpdateError!
     // Along the ground where it faces: its yaw alone, so looking down walks no slower.
     const ahead: math.Vec3f = .{ .x = @sin(player.yaw), .y = 0, .z = @cos(player.yaw) };
     const right: math.Vec3f = .{ .x = @cos(player.yaw), .y = 0, .z = -@sin(player.yaw) };
-    var wish: math.Vec3f = .{ .x = 0, .y = 0, .z = 0 };
-    if (input.isKeyDown(.w)) wish = math.Vector.add(wish, ahead);
-    if (input.isKeyDown(.s)) wish = math.Vector.sub(wish, ahead);
-    if (input.isKeyDown(.d)) wish = math.Vector.add(wish, right);
-    if (input.isKeyDown(.a)) wish = math.Vector.sub(wish, right);
-    if (math.Vector.length(wish) > 0) wish = math.Vector.mulScalar(math.Vector.normalize(wish), walk_speed);
+    const controls: Controls = .init(input, &bindings, .every);
+    // At most 1 long, a stick part way walking slower.
+    const move = controls.vector(.move);
+    const wish = math.Vector.mulScalar(math.Vector.add(math.Vector.mulScalar(ahead, move.y), math.Vector.mulScalar(right, move.x)), walk_speed);
+    const look = controls.vector(.look);
+    player.yaw += look.x * stick_look_speed * dt;
+    player.pitch = std.math.clamp(player.pitch + look.y * stick_look_speed * dt, -max_pitch, max_pitch);
 
     player.fall_speed += self.world.physics.gravity.y * dt;
-    if (player.on_floor and input.wasKeyPressed(.space)) player.fall_speed = jump_speed;
+    if (player.on_floor and controls.pressed(.jump)) player.fall_speed = jump_speed;
     const moved = try self.world.moveAndSlide(player.entity, .{ .x = wish.x, .y = player.fall_speed, .z = wish.z }, dt, slide);
     // Landing, or a ceiling, takes the fall away.
     player.fall_speed = moved.velocity.y;

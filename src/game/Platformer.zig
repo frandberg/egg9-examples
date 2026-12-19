@@ -216,21 +216,21 @@ fn movePlayer(self: *Platformer, input: engine.Input, dt: f32) !void {
     const player = if (self.player) |*player| player else return;
     const motion = &player.motion;
 
-    var direction: f32 = 0;
-    if (input.isAnyDown(&.{ .left, .a })) direction -= 1;
-    if (input.isAnyDown(&.{ .right, .d })) direction += 1;
-    if (direction != 0) motion.facing = direction;
+    const controls: Controls = .init(input, &bindings, .every);
+    const stick = controls.vector(.move);
+    const direction = stick.x;
+    if (direction != 0) motion.facing = std.math.sign(direction);
     const acceleration = if (motion.on_floor) ground_acceleration else air_acceleration;
     motion.velocity.x = approach(motion.velocity.x, direction * run_speed, acceleration * dt);
 
     // Both timers count down from the last moment the thing was true, so each grants a few frames of
     // grace in its own direction: a jump slightly after leaving the ground, or slightly before landing.
     motion.coyote = if (motion.on_floor) coyote_time else @max(motion.coyote - dt, 0);
-    motion.jump_buffer = if (input.wasAnyPressed(&jump_keys)) jump_buffer_time else @max(motion.jump_buffer - dt, 0);
+    motion.jump_buffer = if (controls.pressed(.jump)) jump_buffer_time else @max(motion.jump_buffer - dt, 0);
     motion.drop = @max(motion.drop - dt, 0);
 
     var jumped = false;
-    if (motion.jump_buffer > 0 and motion.on_floor and input.isAnyDown(&.{ .down, .s })) {
+    if (motion.jump_buffer > 0 and motion.on_floor and stick.y < -0.5) {
         motion.drop = drop_time;
         motion.jump_buffer = 0;
     } else if (motion.jump_buffer > 0 and motion.coyote > 0) {
@@ -239,7 +239,7 @@ fn movePlayer(self: *Platformer, input: engine.Input, dt: f32) !void {
         motion.coyote = 0;
         jumped = true;
     }
-    if (input.wasAnyReleased(&jump_keys) and motion.velocity.y > 0) motion.velocity.y *= jump_cut;
+    if (controls.released(.jump) and motion.velocity.y > 0) motion.velocity.y *= jump_cut;
 
     // Gravity is the game's to apply, the level's: the player is kinematic, so `step` does not move it.
     motion.velocity.y = @max(motion.velocity.y + self.world.physics.gravity.y * dt, -max_fall_speed);
@@ -345,7 +345,17 @@ fn drawGroundRay(self: *Platformer) !void {
 }
 
 /// The keys that jump.
-const jump_keys = [_]engine.Input.Key{ .space, .up, .w };
+/// Running, dropping through a one-way platform and jumping, on the keys or any pad.
+const Controls = engine.Input.Actions(enum { move, jump });
+const bindings: Controls.Bindings = .{
+    .move = .vector(.{
+        .left = &.{ .key(.left), .key(.a), .pad(.dpad_left) },
+        .right = &.{ .key(.right), .key(.d), .pad(.dpad_right) },
+        .down = &.{ .key(.down), .key(.s), .pad(.dpad_down) },
+        .stick = .left,
+    }),
+    .jump = .button(&.{ .key(.space), .key(.up), .key(.w), .pad(.south) }),
+};
 
 /// `value` moved toward `target` by at most `max_change`.
 fn approach(value: f32, target: f32, max_change: f32) f32 {
