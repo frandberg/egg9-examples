@@ -32,6 +32,10 @@ const tagged = asset_names.level_entities;
 const coin_uuids = asset_names.level_collections.coins;
 /// The player's animator's parameters, each an id typed by its kind.
 const player_parameters = asset_names.player_animator_parameters;
+/// The guard's weapon slot and the two weapons its rig has, and the event of its swing it changes them on.
+const guard_slots = asset_names.guard_rig_slots;
+const guard_parts = asset_names.guard_rig_attachments;
+const swing_events = asset_names.guard_swing_events;
 
 /// The player: its entity, which has a body, where it starts, and how it is moving.
 const Player = struct {
@@ -97,6 +101,9 @@ hazard: ?World2D.Id,
 coins: [coin_uuids.len]?World2D.Id,
 /// The entity in the corner the coins are counted in, a text.
 counter: ?World2D.Id,
+/// The guard, a rig swinging its weapon, and whether it holds the axe rather than the sword.
+guard: ?World2D.Id,
+guard_axe: bool = false,
 /// Below this the player has fallen out of the level and respawns.
 kill_y: f32,
 /// F1: the physics drawn over the game (`world.drawDebug`) and a ray cast down from the player
@@ -113,7 +120,7 @@ const CountError = std.fmt.BufPrintError || engine.renderer2d.Renderer2D.SetStri
 /// coins and placing the listener; moving and animating the player, stepping the world, counting coins
 /// taken and playing their sounds; drawing the physics view and the world.
 pub const InitError = engine.renderer2d.Renderer2D.InitError || World2D.LoadError || CountError || engine.Audio.Error;
-pub const UpdateError = World2D.SlideError || engine.animation.AnimatorSet.ParameterError || engine.WindowSystem.Canvas.Error || CountError || engine.audio.SourceSet.PlayError;
+pub const UpdateError = World2D.SlideError || World2D.RigError || engine.animation.AnimatorSet.ParameterError || engine.WindowSystem.Canvas.Error || CountError || engine.audio.SourceSet.PlayError;
 pub const RenderError = std.mem.Allocator.Error || World2D.RenderError;
 
 /// `scene` loaded, its sources playing through `audio`, and what of it this game gives meaning to
@@ -152,6 +159,8 @@ pub fn init(self: *Platformer, ctx: Context, scene: engine.asset.SceneHandle, au
     self.hazard = world.findByUuid(tagged.saw);
     self.coins = coins;
     self.counter = world.findByUuid(tagged.coin_counter);
+    self.guard = world.findByUuid(tagged.guard);
+    self.guard_axe = false;
     self.kill_y = world.bounds.min.y - 4;
     self.debug = false;
     self.coins_total = coins_total;
@@ -174,6 +183,7 @@ pub fn update(self: *Platformer, input: engine.Input, time_step: std.Io.Duration
     // draws all of it from where it was as the step began.
     try world.update(dt);
     try self.handleContacts(world.contacts);
+    try self.handleRigEvents(world.rig_events);
     try self.movePlayer(input, dt);
     try self.animatePlayer();
 
@@ -192,6 +202,17 @@ pub fn update(self: *Platformer, input: engine.Input, time_step: std.Io.Duration
         self.follow.update(&world.camera, entity.transform.xy(), try self.ctx.canvas(.main).framebufferSize(), dt);
     }
     try self.listen();
+}
+
+/// The guard's swing: each time it reaches `swap`, the guard changes weapons — a part of its rig
+/// swapped by game code, the clip it plays unchanged.
+fn handleRigEvents(self: *Platformer, events: []const World2D.RigEvent) World2D.RigError!void {
+    const guard = self.guard orelse return;
+    for (events) |event| {
+        if (!event.entity.eql(guard) or !std.meta.eql(event.event, swing_events.swap)) continue;
+        self.guard_axe = !self.guard_axe;
+        try self.world.setRigPart(guard, guard_slots.weapon, .{ .rig = if (self.guard_axe) guard_parts.axe else guard_parts.sword });
+    }
 }
 
 /// The listener where the camera is, `ear_distance` in front of the screen.

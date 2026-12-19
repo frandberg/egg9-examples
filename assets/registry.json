@@ -377,5 +377,34 @@
     "metadata": {
       "sound": {}
     }
+  },
+  {
+    "name": "guard",
+    "uuid": "d7d1adcb-1ebf-4633-9998-8d638e29c717",
+    "source_path": "atlases/guard.json",
+    "metadata": {
+      "atlas": {
+        "color_space": "srgb",
+        "pixels_per_unit": 16,
+        "filter": "nearest",
+        "mipmaps": true
+      }
+    }
+  },
+  {
+    "name": "guard_rig",
+    "uuid": "3e32d94b-7c87-41a7-bc09-639c4bc97bec",
+    "source_path": "rigs/guard.json",
+    "metadata": {
+      "rig": {}
+    }
+  },
+  {
+    "name": "guard_swing",
+    "uuid": "312f9e2e-a940-4582-9801-550a77c69eae",
+    "source_path": "rigs/guard_swing.json",
+    "metadata": {
+      "rig_clip": {}
+    }
   }
 ]

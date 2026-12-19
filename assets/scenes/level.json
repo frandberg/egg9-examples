@@ -763,6 +763,28 @@
           }
         }
       }
+    },
+    {
+      "uuid": "b8dffbb4-30d6-4dcd-b8c2-ec4503a8526e",
+      "components": {
+        "tag": "guard",
+        "transform": {
+          "position": {
+            "x": 7,
+            "y": -3.5,
+            "z": 0.45
+          },
+          "rotation": 0,
+          "scale": {
+            "x": -1,
+            "y": 1
+          }
+        },
+        "rig": {
+          "rig": "3e32d94b-7c87-41a7-bc09-639c4bc97bec",
+          "clip": "312f9e2e-a940-4582-9801-550a77c69eae"
+        }
+      }
     }
   ]
 }

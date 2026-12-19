@@ -1,0 +1,169 @@
+{
+  "frames": [
+    {
+      "filename": "torso",
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 10,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 12
+      },
+      "duration": 100
+    },
+    {
+      "filename": "head",
+      "frame": {
+        "x": 14,
+        "y": 2,
+        "w": 8,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 8,
+        "h": 8
+      },
+      "duration": 100
+    },
+    {
+      "filename": "upper_arm",
+      "frame": {
+        "x": 24,
+        "y": 2,
+        "w": 3,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 3,
+        "h": 6
+      },
+      "duration": 100
+    },
+    {
+      "filename": "forearm",
+      "frame": {
+        "x": 29,
+        "y": 2,
+        "w": 3,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 3,
+        "h": 6
+      },
+      "duration": 100
+    },
+    {
+      "filename": "leg",
+      "frame": {
+        "x": 34,
+        "y": 2,
+        "w": 3,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 3,
+        "h": 8
+      },
+      "duration": 100
+    },
+    {
+      "filename": "sword",
+      "frame": {
+        "x": 39,
+        "y": 2,
+        "w": 3,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 3,
+        "h": 12
+      },
+      "duration": 100
+    },
+    {
+      "filename": "axe",
+      "frame": {
+        "x": 44,
+        "y": 2,
+        "w": 6,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 6,
+        "h": 12
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "version": "1",
+    "image": "guard.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 52,
+      "h": 16
+    },
+    "scale": "1",
+    "frameTags": []
+  }
+}

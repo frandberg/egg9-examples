@@ -108,6 +108,13 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     brightness — and normals by its slope, never read across a frame; the padding extruded as the
     page's is. The script that derives it is not committed (no tools of its own); a real normal map,
     painted or exported, drops in under the same name.
+- **The guard is a rig** (`assets/rigs/guard.json`, registered `guard_rig`): ten bones — legs, a body,
+  a head, two arms of two bones and a hand — nine slots, and seven parts drawn from its own atlas
+  (`atlases/guard.png`, registered `guard`, 16 to a unit, nearest, like the platformer's): a torso, a
+  head, upper arms, forearms, legs, a sword and an axe, the last two with a `tip` point. Its swing
+  (`rigs/guard_swing.json`, `guard_swing`) is a clip of 1.4 s: a wind-up eased `in_back`, the strike, a
+  squash of the body as it lands, `hit` at the strike and `swap` near the end. Placeholder pixel art
+  from a script not committed (no tools of its own); a real rig's parts drop in under the same names.
 - **Scale: 16 art pixels to a world unit, 48 screen pixels to a world unit, nearest filtering.** The
   first and the last are the art's own — `pixels_per_unit: 16` and `filter: nearest` on the atlas and
   the three backgrounds in `registry.json` — and size and sample sprites, tiles and background tiles
@@ -241,6 +248,11 @@ page, so the whole level is one bound texture and one draw.
   the game's own scale — where to look that it stays sharp at the starting zoom and zoomed either way,
   which a distance field is for. Its glyphs are built once when the level loads, as tiles are, and
   the level's `bounds` count it.
+- **The `guard` at x = 7, facing left by its x scale**: a rig (`rig2d`) swinging its weapon, its clip
+  played from its spawn by its `rig` component. Each time the swing reaches `swap`, the game changes
+  the weapon its hand holds — sword, then axe — by `World2D.setRigPart` with the ids the build generates
+  (`guard_rig_slots.weapon`, `guard_rig_attachments`, `guard_swing_events.swap`): a part swapped by game
+  code over a clip that never names it, which is how a game hands a character many weapons.
 - **The `saw`, turning at 3 rad/s by its kinematic body's `angular_velocity`**: a *rotating* box,
   whose contacts and their normals turn with it in a physics view (`World2D.drawDebug`). It also keeps the bytes the
   renderer writes changing every frame, so a write race between frame slots shows rather than being
