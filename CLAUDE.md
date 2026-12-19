@@ -37,14 +37,17 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
 - **A game and the platform it runs on, apart** (`application`).
   - **The game is `src/game/`, a module of its own** (`game`): `Game` in `Game.zig`, and `root.zig`
     exporting it. **`Game` is the app**: it declares the one canvas it draws to (`.main`), the device,
-    no audio, its 60 Hz step, that closing quits and that it starts on a scene, and is handed the canvas, its
-    input, the device and the scene by whatever runs it — the runtime alone, or the editor playing the
-    scene. It never creates a window and never quits: Escape returns `.quit` from `onUpdate`, and its
+    audio, its 60 Hz step, that closing quits and that it starts on a scene, and is handed the canvas, its
+    input, the device, a view of a mixer and the scene by whatever runs it — the runtime alone, or the
+    editor playing the scene. It never creates a window and never quits: Escape returns `.quit` from `onUpdate`, and its
     host decides what that means.
   - **Which game runs is the scene's kind** (`engine.scene.loadFormat`): a 2D scene is the platformer
     (`Platformer.zig`), a 3D scene the walk (`Walk.zig`), each made in place in `Game.running`
     and handed every callback. Each is a game of its own — its renderer, its world, its meaning —
     and neither knows the other.
+  - **Each game running is heard through a bus of its own**, made by `Game` as it starts and
+    destroyed as it stops, handed to it as the `Audio` its world plays into (`audio.viewAt(bus)`): what
+    it leaves playing ends with it, and the listener it places is that bus's.
   - **Tab goes to the next example** — the level, the courtyard, the cove, the detail test, then the
     level again, and the level from any other scene: the game running stopped and the next started on
     its scene, a plain run's one way to reach the 3D scenes. A game that fails to start leaves none running, its
@@ -52,7 +55,7 @@ smoke-test command, and egg-9's `src/application/CLAUDE.md` the app contract its
     Game data — the running scene, its camera and physics, the renderer — is the game's. The asset
     *manager* is not: the game names assets by uuid and reaches them through `ctx.assets`.
   - **The program is `src/root.zig`: the game, its platform, its window and where it starts** — a
-    window system and a GPU with rendering and presentation, on those its target has, the `.main`
+    window system, a GPU with rendering and presentation and audio, on those its target has, the `.main`
     canvas as a 1280×720 window titled "egg-9 Examples", and the level as the scene it starts on, as
     `app_desc` for the runtime. Nothing else is the program's, which is the point: the editor runs the
     same game on its own platform, in a panel it sizes itself, on the scene it is editing, of either
@@ -294,6 +297,16 @@ page, so the whole level is one bound texture and one draw.
   texture at the art's own scale and filter) and drawn every frame: a sky that barely moves and stops
   at the horizon, and two hill bands at a quarter and half the camera's speed. Running through the
   level, with the camera following, is the parallax check.
+- **What it sounds like is the level's sources, two of them played by the game.** The `music` entity,
+  on the screen layer so it is heard as it is wherever the camera goes, starts the loop as the level
+  spawns (`autoplay`, `looping`). The player's own source is the jump and the coin counter's the chime,
+  neither autoplaying: the game plays each through its entity's `instance.source`
+  (`world.sources`' `play`) as the player jumps and as a coin is counted. The chime is the counter's,
+  not the coin's, since taking a coin removes it and its voice with it.
+  - **The listener is the camera, 12 units in front of the screen** (`ear_distance`), so a sound
+    across the screen pans part of the way, as to someone sitting before it, rather than into one ear
+    as it would heard from the level's own plane. The jump's `min_distance` of 16 is past that, so it
+    is heard whole wherever the player is on screen.
 - **F1 is the physics view, `World2D.drawDebug` through the renderer's `Lines`**: every collider
   outlined, those touching in red, and an arrow from the second body along each contact's normal — so
   a normal pointing the wrong way is visible, not just a contact's existence. It also casts a ray down
@@ -327,7 +340,6 @@ exercised on, as the level is for 2D.
   entity's position. **The editor edits it** (`zig build editor -- ../egg9-examples`, the courtyard opened) in its 3D view
   (egg-9's `editor/CLAUDE.md`, the 3D view): flown through, picked, moved by the gizmo, meshes dragged in from
   the Assets panel, its colliders outlined, and played.
-
 ## The cove
 
 A coast to fly over, made of scans: what levels of detail and clusters are seen on, at the size and

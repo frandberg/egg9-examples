@@ -9,8 +9,12 @@
 //! - `init` loads the scene and finds what this game gives meaning to, by the uuids the build
 //!   generates from the scene.
 //! - `update` slides the player (`World2D.moveAndSlide`), tells its animator how it moves, steps the
-//!   world, decides what the contacts mean — coins, the saw — and has the camera follow the player.
+//!   world, decides what the contacts mean — coins, the saw — and has the camera follow the player,
+//!   the listener with it.
 //! - `render` draws the physics view when it is on, then renders the world to the canvas.
+//!
+//! What it hears is the scene's sources: the music the level starts, and the player's jump and the
+//! counter's chime, which it plays itself (`playSource`) as the player jumps and takes a coin.
 
 const std = @import("std");
 const engine = @import("egg-9");
@@ -65,10 +69,17 @@ const jump_cut: f32 = 0.45;
 const coyote_time: f32 = 0.1;
 const jump_buffer_time: f32 = 0.1;
 const drop_time: f32 = 0.2;
+/// How far in front of the screen the listener is, over the camera's center: a sound across the screen
+/// pans part of the way, as it does to someone sitting before it, rather than wholly into one ear as it
+/// would heard from the level's own plane. A source heard at its whole volume anywhere on screen has a
+/// `min_distance` past it.
+const ear_distance: f32 = 12;
 
 const Platformer = @This();
 
 ctx: Context,
+/// Where the world's sources play and its listener is: a bus of the game's own (`Game.zig`).
+audio: engine.Audio,
 /// Draws the world, which borrows it: made before the world and freed after it, and never moved
 /// while the world is alive.
 renderer: engine.renderer2d.Renderer2D,
@@ -99,20 +110,21 @@ coins_taken: usize = 0,
 const CountError = std.fmt.BufPrintError || engine.renderer2d.Renderer2D.SetStringError;
 
 /// What each call can fail with: making the renderer and loading the level, then counting its
-/// coins; moving and animating the player, stepping the world and counting coins taken; drawing the
-/// physics view and the world.
-pub const InitError = engine.renderer2d.Renderer2D.InitError || World2D.LoadError || CountError;
-pub const UpdateError = World2D.SlideError || engine.animation.AnimatorSet.ParameterError || engine.WindowSystem.Canvas.Error || CountError;
+/// coins and placing the listener; moving and animating the player, stepping the world, counting coins
+/// taken and playing their sounds; drawing the physics view and the world.
+pub const InitError = engine.renderer2d.Renderer2D.InitError || World2D.LoadError || CountError || engine.Audio.Error;
+pub const UpdateError = World2D.SlideError || engine.animation.AnimatorSet.ParameterError || engine.WindowSystem.Canvas.Error || CountError || engine.audio.SourceSet.PlayError;
 pub const RenderError = std.mem.Allocator.Error || World2D.RenderError;
 
-/// `scene` loaded, and what of it this game gives meaning to found.
-pub fn init(self: *Platformer, ctx: Context, scene: engine.asset.SceneHandle) InitError!void {
+/// `scene` loaded, its sources playing through `audio`, and what of it this game gives meaning to
+/// found.
+pub fn init(self: *Platformer, ctx: Context, scene: engine.asset.SceneHandle, audio: engine.Audio) InitError!void {
     self.ctx = ctx;
+    self.audio = audio;
     // Made in place: the world keeps a pointer to the renderer.
     self.renderer = try .init(ctx.allocator, ctx.gpu(), .{});
     errdefer self.renderer.deinit();
-    // No audio: the game declares none, so a scene's sources are not played.
-    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, null, scene);
+    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, audio, scene);
     errdefer self.world.deinit();
     const world = &self.world;
 
@@ -145,6 +157,7 @@ pub fn init(self: *Platformer, ctx: Context, scene: engine.asset.SceneHandle) In
     self.coins_total = coins_total;
     self.coins_taken = 0;
     try self.countCoins();
+    try self.listen();
 }
 
 pub fn deinit(self: *Platformer) void {
@@ -178,6 +191,22 @@ pub fn update(self: *Platformer, input: engine.Input, time_step: std.Io.Duration
         // The size the next frame is drawn at, so the camera keeps the level filling it.
         self.follow.update(&world.camera, entity.transform.xy(), try self.ctx.canvas(.main).framebufferSize(), dt);
     }
+    try self.listen();
+}
+
+/// The listener where the camera is, `ear_distance` in front of the screen.
+fn listen(self: *Platformer) engine.Audio.Error!void {
+    var ears = self.world.camera.transform();
+    // Toward the viewer: a 2D position's z counts away from it.
+    ears.position.z -= ear_distance;
+    try self.audio.setListener(ears);
+}
+
+/// What `entity`'s source plays, from its start — a one-shot each time it is asked. Nothing for an
+/// entity without one, or a world playing no sound.
+fn playSource(self: *Platformer, entity: World2D.Id) engine.audio.SourceSet.PlayError!void {
+    const source = (self.world.get(entity) orelse return).instance.source orelse return;
+    if (self.world.sources) |*sources| try sources.play(&self.world.assets, source);
 }
 
 /// Platformer movement: run with acceleration, gravity, a jump with coyote time, a jump buffer and a
@@ -200,6 +229,7 @@ fn movePlayer(self: *Platformer, input: engine.Input, dt: f32) !void {
     motion.jump_buffer = if (input.wasAnyPressed(&jump_keys)) jump_buffer_time else @max(motion.jump_buffer - dt, 0);
     motion.drop = @max(motion.drop - dt, 0);
 
+    var jumped = false;
     if (motion.jump_buffer > 0 and motion.on_floor and input.isAnyDown(&.{ .down, .s })) {
         motion.drop = drop_time;
         motion.jump_buffer = 0;
@@ -207,6 +237,7 @@ fn movePlayer(self: *Platformer, input: engine.Input, dt: f32) !void {
         motion.velocity.y = jump_speed;
         motion.jump_buffer = 0;
         motion.coyote = 0;
+        jumped = true;
     }
     if (input.wasAnyReleased(&jump_keys) and motion.velocity.y > 0) motion.velocity.y *= jump_cut;
 
@@ -216,6 +247,8 @@ fn movePlayer(self: *Platformer, input: engine.Input, dt: f32) !void {
     const slide = try self.world.moveAndSlide(player.entity, motion.velocity, dt, .{ .pass_one_way = motion.drop > 0 });
     motion.velocity = slide.velocity;
     motion.on_floor = slide.on_floor;
+    // Once the move is made, so a sound that cannot play leaves the step's motion whole.
+    if (jumped) try self.playSource(player.entity);
 
     if (self.world.get(player.entity).?.transform.position.y < self.kill_y) self.respawn();
 }
@@ -269,6 +302,8 @@ fn handleContacts(self: *Platformer, contacts: []const World2D.Physics.Contact) 
             _ = self.world.remove(id);
             self.coins_taken += 1;
             try self.countCoins();
+            // The counter's chime: on the screen layer, heard as it is wherever the coin was.
+            if (self.counter) |counter| try self.playSource(counter);
         }
     }
 }

@@ -1,5 +1,5 @@
-//! The examples' program: their game, run by the runtime on the window system and GPU backend its
-//! target has, in one window, starting on the level.
+//! The examples' program: their game, run by the runtime on the window system, GPU backend and audio
+//! output its target has, in one window, starting on the level.
 //!
 //! The game (`game/`) is the app: it declares the canvas it draws to, and the runtime makes it a
 //! window. What is the program's alone is the platform it runs on, what that window is — its title and
@@ -16,6 +16,8 @@ pub const app_desc: application.Desc = .{
     .platform = .{
         .window_system = .{},
         .gpu = .{ .rendering = true, .presentation = true },
+        // A mixer and the target's output, which the game's audio is a view of.
+        .audio = .{},
     },
     .windows = &.{
         .{ .canvas = .main, .spec = .{ .title = "egg-9 Examples", .size = .{ .width = 1280, .height = 720 } } },

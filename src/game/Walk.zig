@@ -9,7 +9,7 @@
 //! onto what is low enough and kept on what it walks down. F1 shows the physics as lines; F2 colors each
 //! triangle, then each cluster, the level of detail drew, then lights the scene again
 //! (`Renderer3D.setColoring`). A scene with no player — one the editor plays — is flown instead
-//! (`engine.camera.Fly3D`).
+//! (`engine.camera.Fly3D`). Its sources are heard from the camera, the walker's eyes.
 
 const std = @import("std");
 const engine = @import("egg-9");
@@ -51,6 +51,8 @@ const Player = struct {
 };
 
 ctx: Context,
+/// Where the world's sources play and its listener is: a bus of the game's own (`Game.zig`).
+audio: engine.Audio,
 /// Draws the world, which borrows it: made before the world and freed after it, and never moved while
 /// the world is alive.
 renderer: engine.renderer3d.Renderer3D,
@@ -62,20 +64,21 @@ fly: engine.camera.Fly3D = .{ .move_speed = 12 },
 /// Whether the physics is drawn: every collider, what touches, and each touch's normal.
 show_physics: bool = false,
 
-/// What each call can fail with: making the renderer and loading the scene, sliding the player and
-/// stepping the world, then drawing it.
-pub const InitError = engine.renderer3d.Renderer3D.InitError || World3D.LoadError;
-pub const UpdateError = World3D.SlideError || World3D.UpdateError;
+/// What each call can fail with: making the renderer and loading the scene, then placing the listener;
+/// sliding the player, stepping the world and placing the listener; then drawing it.
+pub const InitError = engine.renderer3d.Renderer3D.InitError || World3D.LoadError || engine.Audio.Error;
+pub const UpdateError = World3D.SlideError || World3D.UpdateError || engine.Audio.Error;
 pub const RenderError = std.mem.Allocator.Error || World3D.RenderError;
 
-/// `scene` loaded, and its player found: the tagged `player` with a body.
-pub fn init(self: *Walk, ctx: Context, scene: engine.asset.SceneHandle) InitError!void {
-    self.* = .{ .ctx = ctx, .renderer = undefined, .world = undefined, .player = null };
+/// `scene` loaded, its sources playing through `audio`, and its player found: the tagged `player` with
+/// a body.
+pub fn init(self: *Walk, ctx: Context, scene: engine.asset.SceneHandle, audio: engine.Audio) InitError!void {
+    self.* = .{ .ctx = ctx, .audio = audio, .renderer = undefined, .world = undefined, .player = null };
     // Made in place: the world keeps a pointer to the renderer.
     self.renderer = try .init(ctx.allocator, ctx.gpu(), .{});
     errdefer self.renderer.deinit();
-    // No audio: the game declares none, so a scene's sources are not played.
-    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, null, scene);
+    self.world = try .load(ctx.allocator, ctx.assets, &self.renderer, audio, scene);
+    errdefer self.world.deinit();
     // The player is the tagged entity, moved by its body: without one it is scenery.
     if (for (players) |uuid| {
         if (self.world.findByUuid(uuid)) |id| break id;
@@ -86,6 +89,7 @@ pub fn init(self: *Walk, ctx: Context, scene: engine.asset.SceneHandle) InitErro
             self.player = .{ .entity = id, .spawn = entity.transform, .yaw = std.math.atan2(looking.x, looking.z) };
         }
     }
+    try self.audio.setListener(self.world.camera.transform());
 }
 
 pub fn deinit(self: *Walk) void {
@@ -109,6 +113,8 @@ pub fn update(self: *Walk, input: engine.Input, time_step: std.Io.Duration) Upda
         .position = math.Vector.add(self.world.get(player.entity).?.transform.position, .{ .x = 0, .y = eye_height, .z = 0 }),
         .rotation = facing(player),
     });
+    // Heard where it is seen from.
+    try self.audio.setListener(self.world.camera.transform());
 }
 
 /// The player turned by the cursor while the right button is held, and slid along the ground where it

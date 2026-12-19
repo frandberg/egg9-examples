@@ -347,6 +347,18 @@
               "height": 1
             }
           }
+        },
+        "source": {
+          "sound": "d025ae66-8b68-4d24-8156-a10eeae1c52e",
+          "volume": 0.6,
+          "pitch": 1,
+          "looping": false,
+          "autoplay": false,
+          "spatial": {
+            "min_distance": 16,
+            "max_distance": 100,
+            "rolloff": "inverse"
+          }
         }
       }
     },
@@ -465,6 +477,18 @@
               "b": 0,
               "a": 0.6
             }
+          }
+        },
+        "source": {
+          "sound": "0a113af8-cf38-46fc-b07d-194ca417ae76",
+          "volume": 0.6,
+          "pitch": 1,
+          "looping": false,
+          "autoplay": false,
+          "spatial": {
+            "min_distance": 1,
+            "max_distance": 100,
+            "rolloff": "inverse"
           }
         },
         "screen_anchor": {
@@ -666,6 +690,39 @@
             "x": 1,
             "y": 1
           }
+        }
+      }
+    },
+    {
+      "uuid": "df60b287-e37e-4080-9e9c-c92f34d4f947",
+      "components": {
+        "tag": "music",
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "source": {
+          "sound": "20dac053-b65e-4826-94bb-d7b73d57cfad",
+          "volume": 0.35,
+          "pitch": 1,
+          "looping": true,
+          "autoplay": true,
+          "spatial": {
+            "min_distance": 1,
+            "max_distance": 100,
+            "rolloff": "inverse"
+          }
+        },
+        "screen_anchor": {
+          "anchor": "top_left"
         }
       }
     },
